@@ -1226,10 +1226,58 @@ section[id] {
   margin-bottom: 3rem;
 }
 
+.docs-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
 .docs-title {
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 700;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0;
+}
+
+.btn-copy-md {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.btn-copy-md i {
+  font-size: 1rem;
+}
+
+.btn-copy-md:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-copy-md.is-copied {
+  border-color: rgba(79, 70, 229, 0.35);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.btn-copy-md:active {
+  transform: scale(0.97);
 }
 
 .docs-lead {

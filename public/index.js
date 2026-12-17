@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollReveal();
   setupDocsTester();
   setupDocsToc();
+  setupCopyDocsMarkdown();
 
   if (bankGrid || heroPreview) {
     setupDirectoryEvents();
@@ -459,6 +460,197 @@ function setupDocsToc() {
   );
 
   sections.forEach((sec) => observer.observe(sec));
+}
+
+// Docs Page: Copy entire documentation page as clean GitHub-Flavored Markdown
+function setupCopyDocsMarkdown() {
+  const btn = document.getElementById('copy-page-md');
+  if (!btn) return;
+
+  let resetTimer = null;
+  const labelEl = btn.querySelector('span');
+  const iconEl = btn.querySelector('i');
+
+  btn.addEventListener('click', () => {
+    const markdown = buildDocsMarkdown();
+    copyText(markdown, 'Dokumentasi disalin sebagai Markdown');
+
+    btn.classList.add('is-copied');
+    if (labelEl) labelEl.textContent = 'Tersalin';
+    if (iconEl) iconEl.className = 'ph ph-check';
+
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      btn.classList.remove('is-copied');
+      if (labelEl) labelEl.textContent = 'Salin Markdown';
+      if (iconEl) iconEl.className = 'ph ph-copy';
+    }, 2000);
+  });
+}
+
+function normalizeInlineText(el) {
+  return (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
+}
+
+function buildDocsMarkdown() {
+  const lines = [];
+  const baseUrl = 'https://list-bank-indonesia.vercel.app';
+
+  const title = normalizeInlineText(document.querySelector('.docs-title'));
+  const lead = normalizeInlineText(document.querySelector('.docs-lead'));
+
+  lines.push(`# ${title}`);
+  lines.push('');
+  lines.push(lead);
+  lines.push('');
+  lines.push(`- **Base URL:** \`${baseUrl}\``);
+  lines.push(`- **Dokumentasi:** ${baseUrl}/docs/`);
+  lines.push('');
+
+  // 1. Mulai cepat
+  const quickstart = document.getElementById('quickstart');
+  if (quickstart) {
+    lines.push(`## ${normalizeInlineText(quickstart.querySelector('.docs-h2'))}`);
+    lines.push('');
+    lines.push(normalizeInlineText(quickstart.querySelector('.docs-p')));
+    lines.push('');
+    const resolvedPath = normalizeInlineText(document.getElementById('tester-resolved-url'));
+    const output = (document.getElementById('tester-output')?.textContent || '').trim();
+    if (resolvedPath) {
+      lines.push(`Contoh request: \`GET ${baseUrl}${resolvedPath}\``);
+      lines.push('');
+    }
+    if (output) {
+      lines.push('```json');
+      lines.push(output);
+      lines.push('```');
+      lines.push('');
+    }
+  }
+
+  // 2. Daftar endpoint
+  const endpoints = document.getElementById('endpoints');
+  if (endpoints) {
+    lines.push(`## ${normalizeInlineText(endpoints.querySelector('.docs-h2'))}`);
+    lines.push('');
+    lines.push(normalizeInlineText(endpoints.querySelector('.docs-p')));
+    lines.push('');
+
+    endpoints.querySelectorAll('.endpoint-row').forEach((row) => {
+      const method = normalizeInlineText(row.querySelector('.method-pill'));
+      const path = normalizeInlineText(row.querySelector('.endpoint-path'));
+      const summary = normalizeInlineText(row.querySelector('.endpoint-summary'));
+      const note = normalizeInlineText(row.querySelector('.drawer-note'));
+      const copyUrl = row.querySelector('[data-copy]')?.getAttribute('data-copy');
+      const code = (row.querySelector('.drawer-code')?.textContent || '').trim();
+      const lang = code.startsWith('<') ? 'html' : 'json';
+
+      lines.push(`### \`${method} ${path}\``);
+      lines.push('');
+      lines.push(note || summary);
+      if (copyUrl) {
+        lines.push('');
+        lines.push(`- **Contoh URL:** ${copyUrl}`);
+      }
+      if (code) {
+        lines.push('');
+        lines.push(`\`\`\`${lang}`);
+        lines.push(code);
+        lines.push('```');
+      }
+      lines.push('');
+    });
+  }
+
+  // 3. Skema data JSON
+  const schema = document.getElementById('schema');
+  if (schema) {
+    lines.push(`## ${normalizeInlineText(schema.querySelector('.docs-h2'))}`);
+    lines.push('');
+    lines.push(normalizeInlineText(schema.querySelector('.docs-p')));
+    lines.push('');
+    lines.push('| Field | Tipe | Deskripsi |');
+    lines.push('| :--- | :--- | :--- |');
+    schema.querySelectorAll('.schema-item').forEach((item) => {
+      const key = normalizeInlineText(item.querySelector('.schema-key'));
+      const type = normalizeInlineText(item.querySelector('.schema-type'));
+      const desc = normalizeInlineText(item.querySelector('.schema-desc')).replace(/\|/g, '\\|');
+      lines.push(`| \`${key}\` | \`${type}\` | ${desc} |`);
+    });
+    lines.push('');
+  }
+
+  // 4. Panduan penggunaan logo
+  const logos = document.getElementById('logos');
+  if (logos) {
+    lines.push(`## ${normalizeInlineText(logos.querySelector('.docs-h2'))}`);
+    lines.push('');
+    lines.push(normalizeInlineText(logos.querySelector('.docs-p')));
+    lines.push('');
+    lines.push('| Bank | URL Logo |');
+    lines.push('| :--- | :--- |');
+    logos.querySelectorAll('.logo-sample-card').forEach((card) => {
+      const bank = normalizeInlineText(card.querySelector('strong'));
+      const url = card.querySelector('[data-copy]')?.getAttribute('data-copy') || '';
+      lines.push(`| ${bank} | ${url} |`);
+    });
+    lines.push('');
+    logos.querySelectorAll('.guide-block').forEach((block) => {
+      lines.push(`### ${normalizeInlineText(block.querySelector('.docs-h3'))}`);
+      lines.push('');
+      lines.push(normalizeInlineText(block.querySelector('.docs-p')));
+      lines.push('');
+    });
+  }
+
+  // 5. Contoh integrasi
+  const examples = document.getElementById('examples');
+  if (examples) {
+    const langMap = {
+      js: 'javascript',
+      react: 'jsx',
+      logo: 'html',
+      flutter: 'dart',
+      python: 'python',
+      php: 'php',
+      curl: 'bash',
+    };
+
+    lines.push(`## ${normalizeInlineText(examples.querySelector('.docs-h2'))}`);
+    lines.push('');
+    lines.push(normalizeInlineText(examples.querySelector('.docs-p')));
+    lines.push('');
+
+    examples.querySelectorAll('.code-tab').forEach((tab) => {
+      const key = tab.dataset.tab;
+      const tabTitle = normalizeInlineText(tab);
+      const panel = document.getElementById(`panel-${key}`);
+      const code = (panel?.textContent || '').trim();
+      if (!code) return;
+
+      lines.push(`### ${tabTitle}`);
+      lines.push('');
+      lines.push(`\`\`\`${langMap[key] || ''}`);
+      lines.push(code);
+      lines.push('```');
+      lines.push('');
+    });
+  }
+
+  // 6. CORS, performa, dan lisensi
+  const notes = document.getElementById('notes');
+  if (notes) {
+    lines.push(`## ${normalizeInlineText(notes.querySelector('.docs-h2'))}`);
+    lines.push('');
+    notes.querySelectorAll('.note-row').forEach((row) => {
+      const heading = normalizeInlineText(row.querySelector('strong'));
+      const body = normalizeInlineText(row.querySelector('p'));
+      lines.push(`- **${heading}:** ${body}`);
+    });
+    lines.push('');
+  }
+
+  return lines.join('\n').trim() + '\n';
 }
 
 // Endpoint Accordion
