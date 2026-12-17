@@ -1,0 +1,9 @@
+{
+  "no": 13,
+  "code": "ottopay",
+  "sandi_bic": null,
+  "name": "REKSA TRANSAKSI SUKSES MAKMUR",
+  "name_singkat": "OTTOPAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/ottopay.png"
+}

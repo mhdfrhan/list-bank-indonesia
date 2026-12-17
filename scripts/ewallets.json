@@ -1,0 +1,146 @@
+[
+  {
+    "no": 1,
+    "code": "dana",
+    "sandi_bic": "DANAIDJ1",
+    "name": "ESPAY DEBIT INDONESIA KOE",
+    "name_singkat": "DANA",
+    "type": "e-wallet"
+  },
+  {
+    "no": 2,
+    "code": "shopeepay",
+    "sandi_bic": "APIDIDJ1",
+    "name": "AIRPAY INTERNATIONAL INDONESIA",
+    "name_singkat": "SHOPEEPAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 3,
+    "code": "gopay",
+    "sandi_bic": null,
+    "name": "DOMPET ANAK BANGSA",
+    "name_singkat": "GOPAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 4,
+    "code": "ovo",
+    "sandi_bic": null,
+    "name": "VISIONET INTERNASIONAL",
+    "name_singkat": "OVO",
+    "type": "e-wallet"
+  },
+  {
+    "no": 5,
+    "code": "linkaja",
+    "sandi_bic": null,
+    "name": "FINTEK KARYA NUSANTARA",
+    "name_singkat": "LINKAJA",
+    "type": "e-wallet"
+  },
+  {
+    "no": 6,
+    "code": "astrapay",
+    "sandi_bic": null,
+    "name": "ASTRA DIGITAL ARTA",
+    "name_singkat": "ASTRAPAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 7,
+    "code": "doku",
+    "sandi_bic": null,
+    "name": "NUSA SATU INTI ARTHA",
+    "name_singkat": "DOKU",
+    "type": "e-wallet"
+  },
+  {
+    "no": 8,
+    "code": "isaku",
+    "sandi_bic": null,
+    "name": "INTI DUNIA SUKSES",
+    "name_singkat": "I.SAKU",
+    "type": "e-wallet"
+  },
+  {
+    "no": 9,
+    "code": "motionpay",
+    "sandi_bic": null,
+    "name": "MNC TEKNOLOGI NUSANTARA",
+    "name_singkat": "MOTIONPAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 10,
+    "code": "pospay",
+    "sandi_bic": null,
+    "name": "POS INDONESIA (PERSERO)",
+    "name_singkat": "POSPAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 11,
+    "code": "kaspro",
+    "sandi_bic": null,
+    "name": "SOLUSI PASTI INDONESIA",
+    "name_singkat": "KASPRO",
+    "type": "e-wallet"
+  },
+  {
+    "no": 12,
+    "code": "jakonepay",
+    "sandi_bic": null,
+    "name": "BANK DKI (BANK JAKARTA)",
+    "name_singkat": "JAKONE PAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 13,
+    "code": "ottopay",
+    "sandi_bic": null,
+    "name": "REKSA TRANSAKSI SUKSES MAKMUR",
+    "name_singkat": "OTTOPAY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 14,
+    "code": "paydia",
+    "sandi_bic": null,
+    "name": "DATACELL INFOMEDIA",
+    "name_singkat": "PAYDIA",
+    "type": "e-wallet"
+  },
+  {
+    "no": 15,
+    "code": "speedcash",
+    "sandi_bic": null,
+    "name": "BIMASAKTI MULTI SINERGI",
+    "name_singkat": "SPEEDCASH",
+    "type": "e-wallet"
+  },
+  {
+    "no": 16,
+    "code": "netzme",
+    "sandi_bic": null,
+    "name": "NETZME KREASI INDONESIA",
+    "name_singkat": "NETZME",
+    "type": "e-wallet"
+  },
+  {
+    "no": 17,
+    "code": "truemoney",
+    "sandi_bic": null,
+    "name": "WITAMI TUNAI MANDIRI",
+    "name_singkat": "TRUEMONEY",
+    "type": "e-wallet"
+  },
+  {
+    "no": 18,
+    "code": "yukk",
+    "sandi_bic": null,
+    "name": "YUKK KREASI INDONESIA",
+    "name_singkat": "YUKK",
+    "type": "e-wallet"
+  }
+]

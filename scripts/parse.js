@@ -3,11 +3,13 @@ const path = require('path');
 
 // Paths
 const mdPath = path.join(__dirname, '..', 'sandi-bank-bi.md');
+const ewalletsSourcePath = path.join(__dirname, 'ewallets.json');
 const distDir = path.join(__dirname, '..', 'dist');
 const publicDir = path.join(__dirname, '..', 'public');
 const apiDir = path.join(publicDir, 'api');
 const codeDir = path.join(apiDir, 'banks', 'code');
 const bicDir = path.join(apiDir, 'banks', 'bic');
+const ewalletDir = path.join(apiDir, 'ewallets');
 
 const BASE_URL = 'https://list-bank-indonesia.vercel.app';
 
@@ -178,15 +180,28 @@ function copyDirRecursive(src, dest) {
   }
 }
 
+function parseEwallets() {
+  if (!fs.existsSync(ewalletsSourcePath)) {
+    return [];
+  }
+  const raw = JSON.parse(fs.readFileSync(ewalletsSourcePath, 'utf-8'));
+  return raw.map((item) => ({
+    ...item,
+    logo: `${BASE_URL}/logos/ewallets/${item.code}.png`
+  }));
+}
+
 // Main Runner
 function main() {
   const banks = parseBanks();
-  console.log(`Successfully parsed ${banks.length} banks.`);
+  const ewallets = parseEwallets();
+  console.log(`Successfully parsed ${banks.length} banks and ${ewallets.length} e-wallets.`);
 
   // Clean and recreate API output directories so deprecated BICs/codes don't linger
   ensureDir(apiDir);
   cleanDir(codeDir);
   cleanDir(bicDir);
+  cleanDir(ewalletDir);
 
   // Write all banks
   const allBanksPath = path.join(apiDir, 'banks.json');
@@ -202,6 +217,15 @@ function main() {
     fs.writeFileSync(singleBicPath, JSON.stringify(bank, null, 2), 'utf-8');
   });
   console.log(`Wrote ${banks.length} individual bank code and BIC files.`);
+
+  // Write all e-wallets & individual e-wallet files
+  const allEwalletsPath = path.join(apiDir, 'ewallets.json');
+  fs.writeFileSync(allEwalletsPath, JSON.stringify(ewallets, null, 2), 'utf-8');
+  ewallets.forEach((ew) => {
+    const singleEwPath = path.join(ewalletDir, `${ew.code}.json`);
+    fs.writeFileSync(singleEwPath, JSON.stringify(ew, null, 2), 'utf-8');
+  });
+  console.log(`Wrote ${ewallets.length} e-wallet files to ${ewalletDir}`);
 
   // Copy frontend + logos + API to dist
   copyPublicAssets();

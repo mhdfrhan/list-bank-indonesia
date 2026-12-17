@@ -1,8 +1,10 @@
 // State
 let banksData = [];
+let ewalletsData = [];
+let allItems = [];
 let activeFilter = 'all';
 let isExpanded = false;
-let currentPreviewBank = null;
+let currentPreviewItem = null;
 let lastTesterJson = '';
 let toastTimer = null;
 
@@ -27,6 +29,7 @@ const POPULAR_BICS = new Set([
   'BDKIIDJ1', // Bank Jakarta
   'SUNIIDJA', // SMBC Indonesia
 ]);
+const POPULAR_EWALLETS = new Set(['dana', 'shopeepay', 'gopay', 'ovo', 'linkaja']);
 
 // Shared DOM
 const toast = document.getElementById('toast');
@@ -55,9 +58,13 @@ const heroCopyUrlBtn = document.getElementById('hero-copy-url');
 // Init
 document.addEventListener('DOMContentLoaded', () => {
   initGliderGroup('hero-switcher', 'hero-glider', '.switcher-btn', (btn) => {
-    const bic = btn.dataset.bic;
-    const bank = banksData.find((b) => b.sandi_bic === bic);
-    if (bank) updateHeroPreview(bank, true);
+    if (btn.dataset.ewallet) {
+      const ew = ewalletsData.find((w) => w.code === btn.dataset.ewallet);
+      if (ew) updateHeroPreview(ew, true);
+    } else if (btn.dataset.bic) {
+      const bank = banksData.find((b) => b.sandi_bic === btn.dataset.bic);
+      if (bank) updateHeroPreview(bank, true);
+    }
   });
 
   initGliderGroup('filter-tabs', 'filter-glider', '.filter-btn', (btn) => {
@@ -130,15 +137,29 @@ function initGliderGroup(containerId, gliderId, buttonSelector, onSelect) {
   });
 }
 
-// Fetch bank JSON for landing page
+// Fetch bank & e-wallet JSON for landing page
 async function fetchBanks() {
   try {
-    const res = await fetch('/api/banks.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const [banksRes, ewalletsRes] = await Promise.all([
+      fetch('/api/banks.json'),
+      fetch('/api/ewallets.json')
+    ]);
+    if (!banksRes.ok) throw new Error(`HTTP ${banksRes.status}`);
 
-    banksData = data.sort((a, b) => a.name_singkat.localeCompare(b.name_singkat, 'id'));
-    if (totalCount) totalCount.textContent = banksData.length;
+    const rawBanks = await banksRes.json();
+    const rawEwallets = ewalletsRes.ok ? await ewalletsRes.json() : [];
+
+    banksData = rawBanks
+      .map((item) => ({ ...item, _kind: 'bank' }))
+      .sort((a, b) => a.name_singkat.localeCompare(b.name_singkat, 'id'));
+
+    ewalletsData = rawEwallets.map((item) => ({ ...item, _kind: 'ewallet' }));
+
+    allItems = [...banksData, ...ewalletsData].sort((a, b) =>
+      a.name_singkat.localeCompare(b.name_singkat, 'id')
+    );
+
+    if (totalCount) totalCount.textContent = allItems.length;
 
     const initialBank = banksData.find((b) => b.sandi_bic === 'CENAIDJA') || banksData[0];
     if (initialBank && heroPreview) {
@@ -147,12 +168,12 @@ async function fetchBanks() {
 
     if (bankGrid) renderDirectory();
   } catch (err) {
-    console.error('Gagal memuat data bank:', err);
+    console.error('Gagal memuat data:', err);
     if (bankGrid) {
       bankGrid.innerHTML = `
         <div class="empty-state">
           <i class="ph ph-warning-circle" aria-hidden="true"></i>
-          <h3>Data bank tidak dapat dimuat</h3>
+          <h3>Data tidak dapat dimuat</h3>
           <p>Periksa koneksi Anda atau jalankan build untuk membuat file API JSON.</p>
         </div>
       `;
@@ -161,19 +182,32 @@ async function fetchBanks() {
   }
 }
 
+// Strip internal _kind before copying clean JSON
+function cleanPayload(item) {
+  const { _kind, ...rest } = item;
+  return rest;
+}
+
 // Hero Inspector update with subtle swap transition
-function updateHeroPreview(bank, animate) {
-  currentPreviewBank = bank;
+function updateHeroPreview(item, animate) {
+  currentPreviewItem = item;
+  const isEwallet = item._kind === 'ewallet' || item.type === 'e-wallet';
+  const localLogo = isEwallet
+    ? `/logos/ewallets/${encodeURIComponent(item.code)}.png`
+    : `/logos/${encodeURIComponent(item.sandi_bic)}.png`;
+  const endpointPath = isEwallet
+    ? `/api/ewallets/${encodeURIComponent(item.code)}.json`
+    : `/api/banks/code/${encodeURIComponent(item.code)}.json`;
 
   const apply = () => {
-    previewLogo.src = `/logos/${encodeURIComponent(bank.sandi_bic)}.png`;
-    previewLogo.alt = `Logo ${bank.name_singkat}`;
-    previewShort.textContent = bank.name_singkat;
-    previewLegal.textContent = bank.name;
-    previewCode.textContent = bank.code;
-    previewBic.textContent = bank.sandi_bic;
-    previewOffice.textContent = bank.kode_kantor;
-    previewUrl.textContent = `/api/banks/code/${bank.code}.json`;
+    previewLogo.src = localLogo;
+    previewLogo.alt = `Logo ${item.name_singkat}`;
+    previewShort.textContent = item.name_singkat;
+    previewLegal.textContent = item.name;
+    previewCode.textContent = item.code;
+    previewBic.textContent = item.sandi_bic || 'E-Wallet';
+    previewOffice.textContent = isEwallet ? 'Dompet Digital' : item.kode_kantor;
+    previewUrl.textContent = endpointPath;
   };
 
   if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -192,31 +226,41 @@ function updateHeroPreview(bank, animate) {
 function getFilteredBanks() {
   const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
-  return banksData.filter((bank) => {
-    if (activeFilter === 'popular' && !POPULAR_BICS.has(bank.sandi_bic)) {
+  return allItems.filter((item) => {
+    const isEwallet = item._kind === 'ewallet';
+
+    if (activeFilter === 'ewallet' && !isEwallet) {
       return false;
     }
+    if (activeFilter === 'popular') {
+      if (isEwallet && !POPULAR_EWALLETS.has(item.code)) return false;
+      if (!isEwallet && !POPULAR_BICS.has(item.sandi_bic)) return false;
+    }
     if (activeFilter === 'syariah') {
-      const text = `${bank.name} ${bank.name_singkat}`.toLowerCase();
-      if (!text.includes('syariah') && !text.includes('uus') && bank.sandi_bic !== 'BSMDIDJA' && bank.sandi_bic !== 'SWAGIDJ1' && bank.sandi_bic !== 'MUABIDJA') {
+      if (isEwallet) return false;
+      const text = `${item.name} ${item.name_singkat}`.toLowerCase();
+      if (!text.includes('syariah') && !text.includes('uus') && item.sandi_bic !== 'BSMDIDJA' && item.sandi_bic !== 'SWAGIDJ1' && item.sandi_bic !== 'MUABIDJA') {
         return false;
       }
     }
     if (activeFilter === 'bpd') {
-      const text = `${bank.name} ${bank.name_singkat}`.toLowerCase();
+      if (isEwallet) return false;
+      const text = `${item.name} ${item.name_singkat}`.toLowerCase();
       const isBpd =
         text.includes('bpd') ||
         text.includes('pembangunan daerah') ||
-        ['BDKIIDJ1', 'SYDKIDJ1', 'PDSBIDJ1', 'SYSBIDJ1', 'PDWSIDJ1', 'SYWSIDJ1', 'SYACIDJ1', 'SYJBIDJ1'].includes(bank.sandi_bic);
+        ['BDKIIDJ1', 'SYDKIDJ1', 'PDSBIDJ1', 'SYSBIDJ1', 'PDWSIDJ1', 'SYWSIDJ1', 'SYACIDJ1', 'SYJBIDJ1'].includes(item.sandi_bic);
       if (!isBpd) return false;
     }
 
     if (!query) return true;
+    const bicText = (item.sandi_bic || '').toLowerCase();
     return (
-      bank.name.toLowerCase().includes(query) ||
-      bank.name_singkat.toLowerCase().includes(query) ||
-      bank.code.includes(query) ||
-      bank.sandi_bic.toLowerCase().includes(query)
+      item.name.toLowerCase().includes(query) ||
+      item.name_singkat.toLowerCase().includes(query) ||
+      item.code.toLowerCase().includes(query) ||
+      bicText.includes(query) ||
+      (isEwallet && 'ewallet e-wallet dompet digital'.includes(query))
     );
   });
 }
@@ -232,8 +276,8 @@ function renderDirectory() {
     bankGrid.innerHTML = `
       <div class="empty-state">
         <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-        <h3>Bank tidak ditemukan</h3>
-        <p>Tidak ada hasil untuk "${escapeHTML(query)}". Coba cari dengan nama singkat, kode 3 digit, atau sandi BIC.</p>
+        <h3>Entitas tidak ditemukan</h3>
+        <p>Tidak ada hasil untuk "${escapeHTML(query)}". Coba cari BCA, DANA, ShopeePay, kode 3 digit, atau sandi BIC.</p>
       </div>
     `;
     if (expandActions) expandActions.classList.add('hidden');
@@ -243,50 +287,59 @@ function renderDirectory() {
   const showAll = isExpanded || query.length > 0 || activeFilter !== 'all';
   const items = showAll ? matches : matches.slice(0, INITIAL_VISIBLE_LIMIT);
 
-  bankGrid.innerHTML = items.map((bank) => `
-    <article class="bank-card">
-      <div class="bank-card-main">
-        <div class="bank-logo-box">
-          <img
-            src="/logos/${encodeURIComponent(bank.sandi_bic)}.png"
-            alt="Logo ${escapeHTML(bank.name_singkat)}"
-            class="bank-logo"
-            width="38"
-            height="38"
-            loading="lazy"
-            decoding="async"
-          >
-        </div>
-        <div class="bank-titles">
-          <h3 class="bank-short" title="${escapeHTML(bank.name_singkat)}">${escapeHTML(bank.name_singkat)}</h3>
-          <p class="bank-full" title="${escapeHTML(bank.name)}">${escapeHTML(bank.name)}</p>
-        </div>
-      </div>
+  bankGrid.innerHTML = items.map((item) => {
+    const isEwallet = item._kind === 'ewallet';
+    const logoSrc = isEwallet
+      ? `/logos/ewallets/${encodeURIComponent(item.code)}.png`
+      : `/logos/${encodeURIComponent(item.sandi_bic)}.png`;
+    const subCode = isEwallet ? (item.sandi_bic || 'E-Wallet') : item.sandi_bic;
+    const itemKey = isEwallet ? `ew:${item.code}` : `bk:${item.sandi_bic}`;
 
-      <div class="bank-card-foot">
-        <div class="bank-codes">
-          <span class="code-chip" title="Kode transfer bank">${escapeHTML(bank.code)}</span>
-          <span class="bic-text" title="Sandi BIC">${escapeHTML(bank.sandi_bic)}</span>
+    return `
+      <article class="bank-card">
+        <div class="bank-card-main">
+          <div class="bank-logo-box">
+            <img
+              src="${logoSrc}"
+              alt="Logo ${escapeHTML(item.name_singkat)}"
+              class="bank-logo"
+              width="38"
+              height="38"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <div class="bank-titles">
+            <h3 class="bank-short" title="${escapeHTML(item.name_singkat)}">${escapeHTML(item.name_singkat)}</h3>
+            <p class="bank-full" title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</p>
+          </div>
         </div>
-        <div class="bank-card-actions">
-          <button type="button" class="card-btn copy-code-btn" data-code="${escapeHTML(bank.code)}" data-name="${escapeHTML(bank.name_singkat)}" title="Salin kode ${escapeHTML(bank.code)}">
-            <i class="ph ph-copy" aria-hidden="true"></i>
-            <span>Kode</span>
-          </button>
-          <button type="button" class="card-btn copy-json-btn" data-bic="${escapeHTML(bank.sandi_bic)}" title="Salin JSON ${escapeHTML(bank.name_singkat)}">
-            <span>JSON</span>
-          </button>
+
+        <div class="bank-card-foot">
+          <div class="bank-codes">
+            <span class="code-chip" title="Kode">${escapeHTML(item.code)}</span>
+            <span class="bic-text">${escapeHTML(subCode)}</span>
+          </div>
+          <div class="bank-card-actions">
+            <button type="button" class="card-btn copy-code-btn" data-code="${escapeHTML(item.code)}" data-name="${escapeHTML(item.name_singkat)}" title="Salin kode ${escapeHTML(item.code)}">
+              <i class="ph ph-copy" aria-hidden="true"></i>
+              <span>Kode</span>
+            </button>
+            <button type="button" class="card-btn copy-json-btn" data-key="${escapeHTML(itemKey)}" title="Salin JSON ${escapeHTML(item.name_singkat)}">
+              <span>JSON</span>
+            </button>
+          </div>
         </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 
   if (expandActions && showAllBtn) {
     if (query.length === 0 && activeFilter === 'all' && matches.length > INITIAL_VISIBLE_LIMIT) {
       expandActions.classList.remove('hidden');
       showAllBtn.innerHTML = isExpanded
         ? `<span>Tampilkan lebih ringkas</span><i class="ph ph-caret-up" aria-hidden="true"></i>`
-        : `<span>Tampilkan semua ${matches.length} bank</span><i class="ph ph-caret-down" aria-hidden="true"></i>`;
+        : `<span>Tampilkan semua ${matches.length} bank &amp; e-wallet</span><i class="ph ph-caret-down" aria-hidden="true"></i>`;
     } else {
       expandActions.classList.add('hidden');
     }
@@ -328,9 +381,13 @@ function setupDirectoryEvents() {
 
       const jsonBtn = e.target.closest('.copy-json-btn');
       if (jsonBtn) {
-        const bank = banksData.find((b) => b.sandi_bic === jsonBtn.dataset.bic);
-        if (bank) {
-          copyText(JSON.stringify(bank, null, 2), `JSON ${bank.name_singkat} disalin`);
+        const key = jsonBtn.dataset.key;
+        const found = allItems.find((item) => {
+          const k = item._kind === 'ewallet' ? `ew:${item.code}` : `bk:${item.sandi_bic}`;
+          return k === key;
+        });
+        if (found) {
+          copyText(JSON.stringify(cleanPayload(found), null, 2), `JSON ${found.name_singkat} disalin`);
         }
       }
     });
@@ -357,13 +414,17 @@ function setupDocsTester() {
 
   modeEl.addEventListener('change', () => {
     const mode = modeEl.value;
-    if (mode === 'all') {
+    if (mode === 'all' || mode === 'ewallets') {
       valueEl.disabled = true;
       valueEl.value = '';
       valueEl.placeholder = 'Tidak perlu parameter';
+    } else if (mode === 'ewallet') {
+      valueEl.disabled = false;
+      if (!valueEl.value || /^\d+$/.test(valueEl.value) || valueEl.value === 'SWAGIDJ1') valueEl.value = 'dana';
+      valueEl.placeholder = 'Cth: dana, shopeepay, gopay, ovo';
     } else if (mode === 'bic') {
       valueEl.disabled = false;
-      if (!valueEl.value || /^\d+$/.test(valueEl.value)) valueEl.value = 'SWAGIDJ1';
+      if (!valueEl.value || /^\d+$/.test(valueEl.value) || valueEl.value === 'dana') valueEl.value = 'SWAGIDJ1';
       valueEl.placeholder = 'Cth: CENAIDJA atau SWAGIDJ1';
     } else {
       valueEl.disabled = false;
@@ -378,7 +439,13 @@ function setupDocsTester() {
     const rawVal = valueEl.value.trim();
 
     let path = '/api/banks.json';
-    if (mode === 'code') {
+    if (mode === 'ewallets') {
+      path = '/api/ewallets.json';
+    } else if (mode === 'ewallet') {
+      const slug = rawVal.toLowerCase().replace(/[^a-z0-9]/g, '');
+      valueEl.value = slug;
+      path = `/api/ewallets/${encodeURIComponent(slug)}.json`;
+    } else if (mode === 'code') {
       const code = rawVal.replace(/[^0-9]/g, '').padStart(3, '0');
       valueEl.value = code;
       path = `/api/banks/code/${encodeURIComponent(code)}.json`;
@@ -398,7 +465,7 @@ function setupDocsTester() {
         statusEl.textContent = `${res.status} Tidak ditemukan`;
         statusEl.classList.add('is-error');
         previewWrap.classList.add('hidden');
-        const errPayload = JSON.stringify({ error: 'Bank tidak ditemukan', path }, null, 2);
+        const errPayload = JSON.stringify({ error: 'Data tidak ditemukan', path }, null, 2);
         lastTesterJson = errPayload;
         outputEl.textContent = errPayload;
         return;
@@ -410,12 +477,15 @@ function setupDocsTester() {
       if (Array.isArray(data)) {
         previewWrap.classList.add('hidden');
         const previewSlice = data.slice(0, 3);
-        const formatted = JSON.stringify(previewSlice, null, 2) + `\n// ...total ${data.length} bank di /api/banks.json`;
+        const formatted = JSON.stringify(previewSlice, null, 2) + `\n// ...total ${data.length} entitas di ${path}`;
         lastTesterJson = JSON.stringify(data, null, 2);
         outputEl.textContent = formatted;
       } else {
         previewWrap.classList.remove('hidden');
-        logoImg.src = `/logos/${encodeURIComponent(data.sandi_bic)}.png`;
+        const isEw = data.type === 'e-wallet';
+        logoImg.src = isEw
+          ? `/logos/ewallets/${encodeURIComponent(data.code)}.png`
+          : `/logos/${encodeURIComponent(data.sandi_bic)}.png`;
         logoImg.alt = `Logo ${data.name_singkat}`;
         shortEl.textContent = `${data.name_singkat} (${data.code})`;
         nameEl.textContent = data.name;
@@ -679,15 +749,18 @@ function setupAccordion() {
 function setupCopyHandlers() {
   if (heroCopyJsonBtn) {
     heroCopyJsonBtn.addEventListener('click', () => {
-      if (!currentPreviewBank) return;
-      copyText(JSON.stringify(currentPreviewBank, null, 2), `JSON ${currentPreviewBank.name_singkat} disalin`);
+      if (!currentPreviewItem) return;
+      copyText(JSON.stringify(cleanPayload(currentPreviewItem), null, 2), `JSON ${currentPreviewItem.name_singkat} disalin`);
     });
   }
 
   if (heroCopyUrlBtn) {
     heroCopyUrlBtn.addEventListener('click', () => {
-      if (!currentPreviewBank) return;
-      const fullUrl = `https://list-bank-indonesia.vercel.app/api/banks/code/${currentPreviewBank.code}.json`;
+      if (!currentPreviewItem) return;
+      const isEw = currentPreviewItem._kind === 'ewallet' || currentPreviewItem.type === 'e-wallet';
+      const fullUrl = isEw
+        ? `https://list-bank-indonesia.vercel.app/api/ewallets/${encodeURIComponent(currentPreviewItem.code)}.json`
+        : `https://list-bank-indonesia.vercel.app/api/banks/code/${encodeURIComponent(currentPreviewItem.code)}.json`;
       copyText(fullUrl, 'URL endpoint disalin');
     });
   }

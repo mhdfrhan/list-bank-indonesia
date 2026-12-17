@@ -18,6 +18,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/api/bank.json", "destination": "/api/banks.json" }
+    { "source": "/api/bank.json", "destination": "/api/banks.json" },
+    { "source": "/api/ewallet.json", "destination": "/api/ewallets.json" }
   ]
 }

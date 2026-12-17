@@ -1,0 +1,9 @@
+{
+  "no": 12,
+  "code": "jakonepay",
+  "sandi_bic": null,
+  "name": "BANK DKI (BANK JAKARTA)",
+  "name_singkat": "JAKONE PAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/jakonepay.png"
+}

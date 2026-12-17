@@ -1,6 +1,6 @@
-# BankID.API - API Daftar Bank Indonesia Terlengkap & Gratis
+# BankID.API - API Daftar Bank & E-Wallet Indonesia Terlengkap & Gratis
 
-API publik gratis berisi kode bank transfer, nama resmi, nama singkat, sandi BIC (SWIFT), kode kantor, dan logo bank untuk **124 bank di Indonesia** (mengacu pada Tabel Sandi Bank per 31 Maret 2026 serta penyesuaian nama/aksi korporasi OJK hingga Juli 2026).
+API publik gratis berisi kode bank transfer, nama resmi, nama singkat, sandi BIC (SWIFT), kode kantor, daftar e-wallet Indonesia, dan logo PNG 128×128 untuk **124 bank dan 18 e-wallet di Indonesia** (mengacu pada Tabel Sandi Bank per 31 Maret 2026 serta penyesuaian nama/aksi korporasi OJK hingga Juli 2026).
 
 API ini didesain agar **100% statis**, dihost secara gratis melalui Vercel CDN, sehingga memiliki latensi ultra-cepat (~0ms), mendukung CORS secara bawaan (CORS-enabled), dan tanpa batasan rate limit (unlimited rate limits).
 
@@ -34,10 +34,16 @@ Mengembalikan list lengkap 124 bank beserta seluruh strukturnya.
 - **Method**: `GET`
 - **Contoh**: [https://list-bank-indonesia.vercel.app/api/banks/bic/CENAIDJA.json](https://list-bank-indonesia.vercel.app/api/banks/bic/CENAIDJA.json) (BCA)
 
-### 4. Dapatkan Logo Bank (PNG 128×128)
-- **URL**: `https://list-bank-indonesia.vercel.app/logos/{sandi_bic}.png`
+### 4. Dapatkan Semua Daftar E-Wallet
+Mengembalikan list lengkap 18 dompet digital (DANA, ShopeePay, GoPay, OVO, LinkAja, AstraPay, DOKU, i.saku, dan lainnya).
+- **URL**: `https://list-bank-indonesia.vercel.app/api/ewallets.json` (atau `https://list-bank-indonesia.vercel.app/api/ewallet.json`)
 - **Method**: `GET`
-- **Contoh**: [https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png](https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png) (BCA)
+- **Contoh Lookup**: [https://list-bank-indonesia.vercel.app/api/ewallets/dana.json](https://list-bank-indonesia.vercel.app/api/ewallets/dana.json) (DANA)
+
+### 5. Dapatkan Logo Bank & E-Wallet (PNG 128×128)
+- **Logo Bank**: `https://list-bank-indonesia.vercel.app/logos/{sandi_bic}.png` (cth: `CENAIDJA.png`)
+- **Logo E-Wallet**: `https://list-bank-indonesia.vercel.app/logos/ewallets/{code}.png` (cth: `dana.png`, `shopeepay.png`)
+- **Method**: `GET`
 
 ```html
 <!-- Langsung pakai Sandi BIC -->

@@ -1,0 +1,9 @@
+{
+  "no": 2,
+  "code": "shopeepay",
+  "sandi_bic": "APIDIDJ1",
+  "name": "AIRPAY INTERNATIONAL INDONESIA",
+  "name_singkat": "SHOPEEPAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/shopeepay.png"
+}

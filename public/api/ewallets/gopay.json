@@ -1,0 +1,9 @@
+{
+  "no": 3,
+  "code": "gopay",
+  "sandi_bic": null,
+  "name": "DOMPET ANAK BANGSA",
+  "name_singkat": "GOPAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/gopay.png"
+}

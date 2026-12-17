@@ -1,0 +1,9 @@
+{
+  "no": 9,
+  "code": "motionpay",
+  "sandi_bic": null,
+  "name": "MNC TEKNOLOGI NUSANTARA",
+  "name_singkat": "MOTIONPAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/motionpay.png"
+}

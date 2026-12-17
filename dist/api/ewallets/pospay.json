@@ -1,0 +1,9 @@
+{
+  "no": 10,
+  "code": "pospay",
+  "sandi_bic": null,
+  "name": "POS INDONESIA (PERSERO)",
+  "name_singkat": "POSPAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/pospay.png"
+}

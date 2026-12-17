@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BankID API - API Daftar Kode &amp; Logo Bank Indonesia Terlengkap, Gratis</title>
-  <meta name="description" content="API publik gratis daftar 124 bank di Indonesia lengkap dengan nama resmi, nama singkat, sandi BIC (SWIFT), kode bank transfer, kode kantor, dan logo PNG 128x128. CORS-enabled dan dihost statis di Vercel CDN.">
-  <meta name="keywords" content="api bank indonesia, daftar kode bank, kode bank indonesia, sandi bank bi, sandi bic swift indonesia, logo bank indonesia png, api gratis bank indonesia, bi-fast kode bank">
+  <title>BankID API - API Kode &amp; Logo Bank serta E-Wallet Indonesia, Gratis</title>
+  <meta name="description" content="API publik gratis daftar 124 bank dan 18 e-wallet di Indonesia (DANA, ShopeePay, GoPay, OVO, LinkAja) lengkap dengan sandi BIC, kode transfer, dan logo PNG 128x128. CORS-enabled di Vercel CDN.">
+  <meta name="keywords" content="api bank indonesia, api e-wallet indonesia, daftar kode bank, kode bank indonesia, sandi bank bi, logo dana shopeepay gopay ovo png, api gratis bank indonesia">
   <meta name="author" content="Farhan">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#4f46e5">
@@ -21,17 +21,17 @@
   <meta property="og:url" content="https://list-bank-indonesia.vercel.app/">
   <meta property="og:site_name" content="BankID.API">
   <meta property="og:locale" content="id_ID">
-  <meta property="og:title" content="BankID API - API Daftar Kode &amp; Logo Bank Indonesia Terlengkap, Gratis">
-  <meta property="og:description" content="API gratis daftar 124 bank Indonesia beserta nama, sandi BIC (SWIFT), kode bank transfer, kode kantor, dan logo PNG 128x128. Hosted statically on Vercel CDN.">
+  <meta property="og:title" content="BankID API - API Kode &amp; Logo Bank serta E-Wallet Indonesia, Gratis">
+  <meta property="og:description" content="API gratis daftar 124 bank dan 18 e-wallet Indonesia beserta sandi BIC, kode transfer, dan logo PNG 128x128. Hosted statically on Vercel CDN.">
   <meta property="og:image" content="https://list-bank-indonesia.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BankID.API - API Daftar Kode dan Logo Bank Indonesia">
+  <meta property="og:image:alt" content="BankID.API - API Daftar Kode dan Logo Bank serta E-Wallet Indonesia">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BankID API - API Daftar Kode &amp; Logo Bank Indonesia Terlengkap, Gratis">
-  <meta name="twitter:description" content="API gratis daftar 124 bank Indonesia beserta nama, sandi BIC (SWIFT), kode bank transfer, kode kantor, dan logo PNG 128x128.">
+  <meta name="twitter:title" content="BankID API - API Kode &amp; Logo Bank serta E-Wallet Indonesia, Gratis">
+  <meta name="twitter:description" content="API gratis daftar 124 bank dan 18 e-wallet Indonesia beserta sandi BIC, kode transfer, dan logo PNG 128x128.">
   <meta name="twitter:image" content="https://list-bank-indonesia.vercel.app/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -39,8 +39,8 @@
     {
       "@context": "https://schema.org",
       "@type": "WebAPI",
-      "name": "BankID.API - API Daftar Bank Indonesia",
-      "description": "API publik gratis berisi daftar 124 bank di Indonesia beserta kode transfer, sandi BIC (SWIFT), kode kantor, dan logo PNG 128x128.",
+      "name": "BankID.API - API Daftar Bank & E-Wallet Indonesia",
+      "description": "API publik gratis berisi daftar 124 bank dan 18 e-wallet di Indonesia beserta kode transfer, sandi BIC, dan logo PNG 128x128.",
       "url": "https://list-bank-indonesia.vercel.app/",
       "documentation": "https://list-bank-indonesia.vercel.app/docs/",
       "license": "https://opensource.org/licenses/MIT",
@@ -92,12 +92,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy anim-enter">
-          <h1 class="hero-title">Kode dan logo 124 bank Indonesia, siap pakai.</h1>
+          <h1 class="hero-title">Kode dan logo bank &amp; e-wallet Indonesia.</h1>
           <p class="hero-lead">
-            Akses kode transfer, sandi BIC, kode kantor, dan logo PNG 128&times;128 lewat Vercel CDN. Gratis, bebas CORS, diperbarui 17 Desember 2026.
+            Akses 124 bank dan 18 e-wallet lengkap dengan sandi BIC serta logo PNG 128&times;128 lewat Vercel CDN. Gratis, bebas CORS, diperbarui 17 Desember 2026.
           </p>
           <div class="hero-actions">
-            <a href="#directory" class="btn-primary">Cari kode bank</a>
+            <a href="#directory" class="btn-primary">Cari kode &amp; logo</a>
             <a href="/docs/" class="link-secondary">Buka dokumentasi</a>
           </div>
         </div>
@@ -110,8 +110,8 @@
                 <button type="button" class="switcher-btn active" data-bic="CENAIDJA" role="tab" aria-selected="true">BCA</button>
                 <button type="button" class="switcher-btn" data-bic="BMRIIDJA" role="tab" aria-selected="false">Mandiri</button>
                 <button type="button" class="switcher-btn" data-bic="BRINIDJA" role="tab" aria-selected="false">BRI</button>
-                <button type="button" class="switcher-btn" data-bic="BSMDIDJA" role="tab" aria-selected="false">BSI</button>
-                <button type="button" class="switcher-btn" data-bic="JAGBIDJA" role="tab" aria-selected="false">Jago</button>
+                <button type="button" class="switcher-btn" data-ewallet="dana" role="tab" aria-selected="false">DANA</button>
+                <button type="button" class="switcher-btn" data-ewallet="shopeepay" role="tab" aria-selected="false">ShopeePay</button>
               </div>
               <button type="button" class="icon-btn" id="hero-copy-json" title="Salin JSON bank ini" aria-label="Salin JSON bank ini">
                 <i class="ph ph-copy" aria-hidden="true"></i>
@@ -162,18 +162,18 @@
     <section id="directory" class="section-directory reveal">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Direktori bank Indonesia</h2>
-          <p class="section-sub">Cari nama bank, kode 3 digit, atau sandi BIC lalu salin kode dan JSON secara instan.</p>
+          <h2 class="section-title">Direktori bank &amp; e-wallet Indonesia</h2>
+          <p class="section-sub">Cari nama bank, e-wallet, kode 3 digit, atau sandi BIC lalu salin kode dan JSON secara instan.</p>
         </div>
 
         <div class="directory-controls">
           <div class="search-field">
-            <label for="search-input" class="sr-only">Cari nama bank, kode bank, atau sandi BIC</label>
+            <label for="search-input" class="sr-only">Cari nama bank, e-wallet, kode bank, atau sandi BIC</label>
             <i class="ph ph-magnifying-glass search-icon" aria-hidden="true"></i>
             <input
               type="text"
               id="search-input"
-              placeholder="Cari BCA, Mandiri, 014, atau CENAIDJA..."
+              placeholder="Cari BCA, Mandiri, DANA, ShopeePay, 014, atau CENAIDJA..."
               autocomplete="off"
               spellcheck="false"
             >
@@ -183,15 +183,16 @@
           </div>
 
           <div class="filter-bar">
-            <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter kategori bank">
+            <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter kategori">
               <div class="tab-glider" id="filter-glider" aria-hidden="true"></div>
               <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Semua</button>
               <button type="button" class="filter-btn" data-filter="popular" role="tab" aria-selected="false">Populer</button>
+              <button type="button" class="filter-btn" data-filter="ewallet" role="tab" aria-selected="false">E-Wallet</button>
               <button type="button" class="filter-btn" data-filter="syariah" role="tab" aria-selected="false">Syariah</button>
               <button type="button" class="filter-btn" data-filter="bpd" role="tab" aria-selected="false">BPD</button>
             </div>
             <p class="result-count" aria-live="polite">
-              <span id="visible-count">0</span> dari <span id="total-count">124</span> bank
+              <span id="visible-count">0</span> dari <span id="total-count">142</span> entitas
             </p>
           </div>
         </div>

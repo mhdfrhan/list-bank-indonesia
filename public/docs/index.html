@@ -105,7 +105,7 @@
             </button>
           </div>
           <p class="docs-lead">
-            Panduan lengkap mengakses data 124 bank di Indonesia dan aset logo PNG 128&times;128 secara gratis melalui Vercel CDN. Diperbarui 17 Desember 2026.
+            Panduan lengkap mengakses data 124 bank dan 18 e-wallet di Indonesia beserta aset logo PNG 128&times;128 secara gratis melalui Vercel CDN. Diperbarui 17 Desember 2026.
           </p>
 
           <div class="docs-baseurl">
@@ -131,7 +131,9 @@
               <select id="tester-mode" class="tester-select" aria-label="Jenis endpoint">
                 <option value="code">Kode Bank (/api/banks/code/...)</option>
                 <option value="bic">Sandi BIC (/api/banks/bic/...)</option>
+                <option value="ewallet">E-Wallet (/api/ewallets/...)</option>
                 <option value="all">Semua Bank (/api/banks.json)</option>
+                <option value="ewallets">Semua E-Wallet (/api/ewallets.json)</option>
               </select>
 
               <label for="tester-value" class="sr-only">Nilai kode bank atau sandi BIC</label>
@@ -292,22 +294,89 @@
               <button type="button" class="endpoint-trigger" aria-expanded="false">
                 <span class="endpoint-left">
                   <span class="method-pill">GET</span>
-                  <span class="endpoint-path">/logos/{bic}.png</span>
+                  <span class="endpoint-path">/api/ewallets.json</span>
                 </span>
-                <span class="endpoint-summary">Logo bank PNG transparan seragam 128&times;128 px</span>
+                <span class="endpoint-summary">Daftar seluruh 18 e-wallet Indonesia (alias: /api/ewallet.json)</span>
                 <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
               </button>
               <div class="endpoint-drawer">
                 <div class="endpoint-drawer-inner">
-                  <p class="drawer-note">Tersedia untuk seluruh 124 sandi BIC. File PNG dikompresi (rata-rata 6 KB) dengan padding simetris di kanvas 128&times;128 px dan header cache jangka panjang.</p>
+                  <p class="drawer-note">Mengembalikan array berisi 18 dompet digital berizin BI di Indonesia (DANA, ShopeePay, GoPay, OVO, LinkAja, AstraPay, DOKU, i.saku, dan lainnya) beserta URL logo PNG 128&times;128.</p>
                   <div class="drawer-bar">
-                    <a href="/logos/CENAIDJA.png" target="_blank" class="drawer-open-link">Lihat contoh: /logos/CENAIDJA.png</a>
-                    <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png">
+                    <a href="/api/ewallets.json" target="_blank" class="drawer-open-link">Buka respons JSON</a>
+                    <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/api/ewallets.json">
                       <i class="ph ph-copy" aria-hidden="true"></i>
                       <span>Salin URL</span>
                     </button>
                   </div>
-                  <pre class="drawer-code">&lt;img src="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png" alt="Logo BCA" width="48" height="48" /&gt;</pre>
+                  <pre class="drawer-code">[
+  {
+    "no": 1,
+    "code": "dana",
+    "sandi_bic": "DANAIDJ1",
+    "name": "ESPAY DEBIT INDONESIA KOE",
+    "name_singkat": "DANA",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/dana.png"
+  }
+]</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="endpoint-row">
+              <button type="button" class="endpoint-trigger" aria-expanded="false">
+                <span class="endpoint-left">
+                  <span class="method-pill">GET</span>
+                  <span class="endpoint-path">/api/ewallets/{code}.json</span>
+                </span>
+                <span class="endpoint-summary">Lookup satu e-wallet berdasarkan slug kode (cth: dana, shopeepay)</span>
+                <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
+              </button>
+              <div class="endpoint-drawer">
+                <div class="endpoint-drawer-inner">
+                  <p class="drawer-note">Parameter <strong>code</strong> menggunakan huruf kecil tanpa spasi: <strong>dana</strong>, <strong>shopeepay</strong>, <strong>gopay</strong>, <strong>ovo</strong>, <strong>linkaja</strong>, <strong>astrapay</strong>, <strong>doku</strong>, <strong>isaku</strong>, dan seterusnya.</p>
+                  <div class="drawer-bar">
+                    <a href="/api/ewallets/dana.json" target="_blank" class="drawer-open-link">Contoh: /api/ewallets/dana.json</a>
+                    <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/api/ewallets/dana.json">
+                      <i class="ph ph-copy" aria-hidden="true"></i>
+                      <span>Salin URL</span>
+                    </button>
+                  </div>
+                  <pre class="drawer-code">{
+  "no": 1,
+  "code": "dana",
+  "sandi_bic": "DANAIDJ1",
+  "name": "ESPAY DEBIT INDONESIA KOE",
+  "name_singkat": "DANA",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/dana.png"
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="endpoint-row">
+              <button type="button" class="endpoint-trigger" aria-expanded="false">
+                <span class="endpoint-left">
+                  <span class="method-pill">GET</span>
+                  <span class="endpoint-path">/logos/{bic}.png</span>
+                </span>
+                <span class="endpoint-summary">Logo bank PNG 128&times;128 px (e-wallet: /logos/ewallets/{code}.png)</span>
+                <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
+              </button>
+              <div class="endpoint-drawer">
+                <div class="endpoint-drawer-inner">
+                  <p class="drawer-note">Logo bank tersedia di <strong>/logos/{BIC}.png</strong> (124 bank) dan logo e-wallet tersedia di <strong>/logos/ewallets/{code}.png</strong> (18 e-wallet). Seluruh file berukuran seragam 128&times;128 px PNG transparan.</p>
+                  <div class="drawer-bar">
+                    <a href="/logos/CENAIDJA.png" target="_blank" class="drawer-open-link">Contoh bank: /logos/CENAIDJA.png</a>
+                    <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/logos/ewallets/dana.png">
+                      <i class="ph ph-copy" aria-hidden="true"></i>
+                      <span>Salin URL logo DANA</span>
+                    </button>
+                  </div>
+                  <pre class="drawer-code">&lt;img src="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png" alt="Logo BCA" width="48" height="48" /&gt;
+&lt;img src="https://list-bank-indonesia.vercel.app/logos/ewallets/dana.png" alt="Logo DANA" width="48" height="48" /&gt;</pre>
                 </div>
               </div>
             </div>
@@ -439,6 +508,32 @@
                 <i class="ph ph-copy" aria-hidden="true"></i>
               </button>
             </div>
+
+            <div class="logo-sample-card">
+              <div class="bank-logo-box">
+                <img src="/logos/ewallets/dana.png" alt="Logo DANA" width="38" height="38">
+              </div>
+              <div class="logo-sample-info">
+                <strong>DANA</strong>
+                <span>/logos/ewallets/dana.png</span>
+              </div>
+              <button type="button" class="icon-btn" data-copy="https://list-bank-indonesia.vercel.app/logos/ewallets/dana.png" aria-label="Salin URL logo DANA">
+                <i class="ph ph-copy" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="logo-sample-card">
+              <div class="bank-logo-box">
+                <img src="/logos/ewallets/shopeepay.png" alt="Logo ShopeePay" width="38" height="38">
+              </div>
+              <div class="logo-sample-info">
+                <strong>ShopeePay</strong>
+                <span>/logos/ewallets/shopeepay.png</span>
+              </div>
+              <button type="button" class="icon-btn" data-copy="https://list-bank-indonesia.vercel.app/logos/ewallets/shopeepay.png" aria-label="Salin URL logo ShopeePay">
+                <i class="ph ph-copy" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
 
           <div class="guide-steps">
@@ -483,23 +578,20 @@
             </div>
 
             <div class="code-panels">
-              <pre class="code-panel active" id="panel-js">async function loadBanks() {
-  const res = await fetch('https://list-bank-indonesia.vercel.app/api/banks.json');
-  const banks = await res.json();
+              <pre class="code-panel active" id="panel-js">async function loadPaymentMethods() {
+  const [banksRes, ewalletsRes] = await Promise.all([
+    fetch('https://list-bank-indonesia.vercel.app/api/banks.json'),
+    fetch('https://list-bank-indonesia.vercel.app/api/ewallets.json')
+  ]);
+  const banks = await banksRes.json();
+  const ewallets = await ewalletsRes.json();
 
-  // Cari bank berdasarkan kode 3 digit
   const bca = banks.find((b) =&gt; b.code === '014');
-
-  // Tampilkan logo ke elemen HTML
-  const img = document.createElement('img');
-  img.src = bca.logo;
-  img.alt = `Logo ${bca.name_singkat}`;
-  img.width = 48;
-  img.height = 48;
-  document.body.appendChild(img);
+  const dana = ewallets.find((w) =&gt; w.code === 'dana');
+  console.log(bca.logo, dana.logo);
 }
 
-loadBanks();</pre>
+loadPaymentMethods();</pre>
 
               <pre class="code-panel" id="panel-react">import { useEffect, useState } from 'react';
 

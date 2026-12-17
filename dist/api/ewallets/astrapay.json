@@ -1,0 +1,9 @@
+{
+  "no": 6,
+  "code": "astrapay",
+  "sandi_bic": null,
+  "name": "ASTRA DIGITAL ARTA",
+  "name_singkat": "ASTRAPAY",
+  "type": "e-wallet",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/astrapay.png"
+}

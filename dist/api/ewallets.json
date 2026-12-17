@@ -1,0 +1,164 @@
+[
+  {
+    "no": 1,
+    "code": "dana",
+    "sandi_bic": "DANAIDJ1",
+    "name": "ESPAY DEBIT INDONESIA KOE",
+    "name_singkat": "DANA",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/dana.png"
+  },
+  {
+    "no": 2,
+    "code": "shopeepay",
+    "sandi_bic": "APIDIDJ1",
+    "name": "AIRPAY INTERNATIONAL INDONESIA",
+    "name_singkat": "SHOPEEPAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/shopeepay.png"
+  },
+  {
+    "no": 3,
+    "code": "gopay",
+    "sandi_bic": null,
+    "name": "DOMPET ANAK BANGSA",
+    "name_singkat": "GOPAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/gopay.png"
+  },
+  {
+    "no": 4,
+    "code": "ovo",
+    "sandi_bic": null,
+    "name": "VISIONET INTERNASIONAL",
+    "name_singkat": "OVO",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/ovo.png"
+  },
+  {
+    "no": 5,
+    "code": "linkaja",
+    "sandi_bic": null,
+    "name": "FINTEK KARYA NUSANTARA",
+    "name_singkat": "LINKAJA",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/linkaja.png"
+  },
+  {
+    "no": 6,
+    "code": "astrapay",
+    "sandi_bic": null,
+    "name": "ASTRA DIGITAL ARTA",
+    "name_singkat": "ASTRAPAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/astrapay.png"
+  },
+  {
+    "no": 7,
+    "code": "doku",
+    "sandi_bic": null,
+    "name": "NUSA SATU INTI ARTHA",
+    "name_singkat": "DOKU",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/doku.png"
+  },
+  {
+    "no": 8,
+    "code": "isaku",
+    "sandi_bic": null,
+    "name": "INTI DUNIA SUKSES",
+    "name_singkat": "I.SAKU",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/isaku.png"
+  },
+  {
+    "no": 9,
+    "code": "motionpay",
+    "sandi_bic": null,
+    "name": "MNC TEKNOLOGI NUSANTARA",
+    "name_singkat": "MOTIONPAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/motionpay.png"
+  },
+  {
+    "no": 10,
+    "code": "pospay",
+    "sandi_bic": null,
+    "name": "POS INDONESIA (PERSERO)",
+    "name_singkat": "POSPAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/pospay.png"
+  },
+  {
+    "no": 11,
+    "code": "kaspro",
+    "sandi_bic": null,
+    "name": "SOLUSI PASTI INDONESIA",
+    "name_singkat": "KASPRO",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/kaspro.png"
+  },
+  {
+    "no": 12,
+    "code": "jakonepay",
+    "sandi_bic": null,
+    "name": "BANK DKI (BANK JAKARTA)",
+    "name_singkat": "JAKONE PAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/jakonepay.png"
+  },
+  {
+    "no": 13,
+    "code": "ottopay",
+    "sandi_bic": null,
+    "name": "REKSA TRANSAKSI SUKSES MAKMUR",
+    "name_singkat": "OTTOPAY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/ottopay.png"
+  },
+  {
+    "no": 14,
+    "code": "paydia",
+    "sandi_bic": null,
+    "name": "DATACELL INFOMEDIA",
+    "name_singkat": "PAYDIA",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/paydia.png"
+  },
+  {
+    "no": 15,
+    "code": "speedcash",
+    "sandi_bic": null,
+    "name": "BIMASAKTI MULTI SINERGI",
+    "name_singkat": "SPEEDCASH",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/speedcash.png"
+  },
+  {
+    "no": 16,
+    "code": "netzme",
+    "sandi_bic": null,
+    "name": "NETZME KREASI INDONESIA",
+    "name_singkat": "NETZME",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/netzme.png"
+  },
+  {
+    "no": 17,
+    "code": "truemoney",
+    "sandi_bic": null,
+    "name": "WITAMI TUNAI MANDIRI",
+    "name_singkat": "TRUEMONEY",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/truemoney.png"
+  },
+  {
+    "no": 18,
+    "code": "yukk",
+    "sandi_bic": null,
+    "name": "YUKK KREASI INDONESIA",
+    "name_singkat": "YUKK",
+    "type": "e-wallet",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ewallets/yukk.png"
+  }
+]
