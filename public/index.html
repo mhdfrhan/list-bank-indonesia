@@ -42,7 +42,7 @@
       "name": "BankID.API - API Daftar Bank Indonesia",
       "description": "API publik gratis berisi daftar 124 bank di Indonesia beserta kode transfer, sandi BIC (SWIFT), kode kantor, dan logo PNG 128x128.",
       "url": "https://list-bank-indonesia.vercel.app/",
-      "documentation": "https://list-bank-indonesia.vercel.app/#endpoints",
+      "documentation": "https://list-bank-indonesia.vercel.app/docs/",
       "license": "https://opensource.org/licenses/MIT",
       "inLanguage": "id-ID",
       "dateModified": "2026-12-17",
@@ -63,22 +63,21 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="/index.css">
 </head>
 <body>
 
   <!-- Top Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#" class="brand" aria-label="BankID.API Beranda">
-        <img src="logo.png" alt="Logo BankID.API" class="brand-mark" width="34" height="34">
+      <a href="/" class="brand" aria-label="BankID.API Beranda">
+        <img src="/logo.png" alt="Logo BankID.API" class="brand-mark" width="34" height="34">
         <span class="brand-name">BankID<span class="brand-accent">.API</span></span>
       </a>
 
       <nav class="nav-menu" aria-label="Navigasi utama">
         <a href="#directory" class="nav-link">Direktori</a>
-        <a href="#playground" class="nav-link">Integrasi</a>
-        <a href="#endpoints" class="nav-link">Endpoint</a>
+        <a href="/docs/" class="nav-link">Dokumentasi</a>
       </nav>
 
       <a href="https://github.com/mhdfrhan/list-bank-indonesia" target="_blank" rel="noopener noreferrer" class="nav-github">
@@ -89,7 +88,7 @@
   </header>
 
   <main>
-    <!-- Hero: Asymmetric Split with Real Interactive Bank Inspector -->
+    <!-- Hero: Asymmetric Split with Live Interactive Bank Inspector -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy anim-enter">
@@ -99,7 +98,7 @@
           </p>
           <div class="hero-actions">
             <a href="#directory" class="btn-primary">Cari kode bank</a>
-            <a href="#endpoints" class="link-secondary">Lihat daftar endpoint</a>
+            <a href="/docs/" class="link-secondary">Buka dokumentasi</a>
           </div>
         </div>
 
@@ -122,7 +121,7 @@
             <div class="inspector-body" id="hero-preview">
               <div class="inspector-bank">
                 <div class="inspector-logo-wrap">
-                  <img id="preview-logo" src="./logos/CENAIDJA.png" alt="Logo BCA" width="56" height="56">
+                  <img id="preview-logo" src="/logos/CENAIDJA.png" alt="Logo BCA" width="56" height="56">
                 </div>
                 <div class="inspector-meta">
                   <div class="inspector-short" id="preview-short">BCA</div>
@@ -164,7 +163,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Direktori bank Indonesia</h2>
-          <p class="section-sub">Ketik nama bank, kode 3 digit, atau sandi BIC untuk menyalin kode maupun JSON secara langsung.</p>
+          <p class="section-sub">Cari nama bank, kode 3 digit, atau sandi BIC lalu salin kode dan JSON secara instan.</p>
         </div>
 
         <div class="directory-controls">
@@ -198,7 +197,6 @@
         </div>
 
         <div class="bank-grid" id="bank-grid">
-          <!-- Skeleton loaders replaced on fetch -->
           <div class="bank-skeleton" aria-hidden="true"></div>
           <div class="bank-skeleton" aria-hidden="true"></div>
           <div class="bank-skeleton" aria-hidden="true"></div>
@@ -216,217 +214,27 @@
       </div>
     </section>
 
-    <!-- Integration & Logo Usage Section -->
-    <section id="playground" class="section-integration reveal">
-      <div class="container integration-grid">
-        <div class="integration-intro">
-          <h2 class="section-title">Integrasi cepat dan pakai logo</h2>
-          <p class="section-sub">
-            Tidak perlu autentikasi atau SDK tambahan. Ambil daftar bank dalam format JSON, lalu tampilkan logonya langsung lewat properti <strong>bank.logo</strong> atau URL statis per sandi BIC.
-          </p>
-
-          <div class="integration-facts">
-            <div class="fact-row">
-              <span class="fact-key">Base URL</span>
-              <button type="button" class="fact-copy" data-copy="https://list-bank-indonesia.vercel.app">
-                <span>https://list-bank-indonesia.vercel.app</span>
+    <!-- Compact Docs Callout (Detailed guides live in /docs/) -->
+    <section class="section-callout reveal">
+      <div class="container">
+        <div class="callout-panel">
+          <div class="callout-copy">
+            <h2 class="section-title">Panduan endpoint, logo, dan contoh kode</h2>
+            <p class="section-sub">
+              Seluruh cara integrasi JavaScript, React, Flutter, Python, PHP, skema JSON, dan panduan pemakaian logo PNG tersedia di halaman dokumentasi.
+            </p>
+            <div class="callout-endpoint">
+              <span class="method-pill">GET</span>
+              <span class="endpoint-text">https://list-bank-indonesia.vercel.app/api/banks.json</span>
+              <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/api/banks.json" aria-label="Salin URL API">
                 <i class="ph ph-copy" aria-hidden="true"></i>
+                <span>Salin</span>
               </button>
             </div>
-            <div class="fact-row">
-              <span class="fact-key">Format Logo</span>
-              <span class="fact-val">PNG transparan 128&times;128 px, rata-rata 6 KB</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-key">Header CORS</span>
-              <span class="fact-val">Access-Control-Allow-Origin: *</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="code-surface">
-          <div class="code-toolbar">
-            <div class="code-tabs" id="code-tabs" role="tablist" aria-label="Pilih contoh bahasa">
-              <div class="tab-glider" id="code-glider" aria-hidden="true"></div>
-              <button type="button" class="code-tab active" data-tab="js" role="tab" aria-selected="true">JavaScript</button>
-              <button type="button" class="code-tab" data-tab="logo" role="tab" aria-selected="false">Logo HTML</button>
-              <button type="button" class="code-tab" data-tab="flutter" role="tab" aria-selected="false">Flutter</button>
-              <button type="button" class="code-tab" data-tab="python" role="tab" aria-selected="false">Python</button>
-              <button type="button" class="code-tab" data-tab="curl" role="tab" aria-selected="false">cURL</button>
-            </div>
-            <button type="button" class="mini-copy-btn" id="copy-active-code" aria-label="Salin kode">
-              <i class="ph ph-copy" aria-hidden="true"></i>
-              <span>Salin</span>
-            </button>
           </div>
 
-          <div class="code-panels">
-            <pre class="code-panel active" id="panel-js">const res = await fetch('https://list-bank-indonesia.vercel.app/api/banks.json');
-const banks = await res.json();
-
-// Ambil data BCA beserta URL logonya
-const bca = banks.find(bank =&gt; bank.code === '014');
-console.log(bca.name_singkat, bca.logo);</pre>
-
-            <pre class="code-panel" id="panel-logo">&lt;!-- 1. Tampilkan logo langsung lewat Sandi BIC --&gt;
-&lt;img
-  src="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
-  alt="Logo BCA"
-  width="48"
-  height="48"
-/&gt;
-
-&lt;!-- 2. Atau gunakan properti bank.logo dari hasil fetch JSON --&gt;
-&lt;img src="{bank.logo}" alt="{bank.name_singkat}" width="48" height="48" /&gt;</pre>
-
-            <pre class="code-panel" id="panel-flutter">final url = Uri.parse('https://list-bank-indonesia.vercel.app/api/banks.json');
-final response = await http.get(url);
-
-if (response.statusCode == 200) {
-  final List banks = jsonDecode(response.body);
-  // Tampilkan logo di widget Flutter:
-  // Image.network(banks[0]['logo'], width: 48, height: 48)
-}</pre>
-
-            <pre class="code-panel" id="panel-python">import requests
-
-res = requests.get("https://list-bank-indonesia.vercel.app/api/banks.json")
-banks = res.json()
-
-bca = next(b for b in banks if b["code"] == "014")
-print(bca["name_singkat"], bca["logo"])</pre>
-
-            <pre class="code-panel" id="panel-curl">curl "https://list-bank-indonesia.vercel.app/api/banks/code/014.json"</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Endpoints Reference Section (Clean Accordion List, no heavy stacked cards) -->
-    <section id="endpoints" class="section-endpoints reveal">
-      <div class="container endpoints-container">
-        <div class="section-head">
-          <h2 class="section-title">Referensi endpoint</h2>
-          <p class="section-sub">Empat endpoint statis untuk mengambil seluruh daftar bank, pencarian per kode, per BIC, maupun logo.</p>
-        </div>
-
-        <div class="endpoint-list">
-          <div class="endpoint-row open">
-            <button type="button" class="endpoint-trigger" aria-expanded="true">
-              <span class="endpoint-left">
-                <span class="method-pill">GET</span>
-                <span class="endpoint-path">/api/banks.json</span>
-              </span>
-              <span class="endpoint-summary">Daftar lengkap 124 bank Indonesia (alias: /api/bank.json)</span>
-              <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
-            </button>
-            <div class="endpoint-drawer">
-              <div class="endpoint-drawer-inner">
-                <div class="drawer-bar">
-                  <a href="/api/banks.json" target="_blank" class="drawer-open-link">Buka JSON</a>
-                  <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/api/banks.json">
-                    <i class="ph ph-copy" aria-hidden="true"></i>
-                    <span>Salin URL</span>
-                  </button>
-                </div>
-                <pre class="drawer-code">[
-  {
-    "no": 1,
-    "sandi_bic": "AGTBIDJA",
-    "name": "BANK RAYA INDONESIA, TBK",
-    "name_singkat": "BANK RAYA",
-    "code": "494",
-    "kode_kantor": "0014",
-    "logo": "https://list-bank-indonesia.vercel.app/logos/AGTBIDJA.png"
-  }
-]</pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="endpoint-row">
-            <button type="button" class="endpoint-trigger" aria-expanded="false">
-              <span class="endpoint-left">
-                <span class="method-pill">GET</span>
-                <span class="endpoint-path">/api/banks/code/{code}.json</span>
-              </span>
-              <span class="endpoint-summary">Cari satu bank berdasarkan kode transfer 3 digit</span>
-              <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
-            </button>
-            <div class="endpoint-drawer">
-              <div class="endpoint-drawer-inner">
-                <div class="drawer-bar">
-                  <a href="/api/banks/code/014.json" target="_blank" class="drawer-open-link">Contoh: 014 (BCA)</a>
-                  <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/api/banks/code/014.json">
-                    <i class="ph ph-copy" aria-hidden="true"></i>
-                    <span>Salin URL</span>
-                  </button>
-                </div>
-                <pre class="drawer-code">{
-  "no": 83,
-  "sandi_bic": "CENAIDJA",
-  "name": "BANK CENTRAL ASIA Tbk.",
-  "name_singkat": "BCA",
-  "code": "014",
-  "kode_kantor": "0397",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
-}</pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="endpoint-row">
-            <button type="button" class="endpoint-trigger" aria-expanded="false">
-              <span class="endpoint-left">
-                <span class="method-pill">GET</span>
-                <span class="endpoint-path">/api/banks/bic/{bic}.json</span>
-              </span>
-              <span class="endpoint-summary">Cari satu bank berdasarkan sandi BIC 8 karakter</span>
-              <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
-            </button>
-            <div class="endpoint-drawer">
-              <div class="endpoint-drawer-inner">
-                <div class="drawer-bar">
-                  <a href="/api/banks/bic/CENAIDJA.json" target="_blank" class="drawer-open-link">Contoh: CENAIDJA</a>
-                  <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/api/banks/bic/CENAIDJA.json">
-                    <i class="ph ph-copy" aria-hidden="true"></i>
-                    <span>Salin URL</span>
-                  </button>
-                </div>
-                <pre class="drawer-code">{
-  "no": 83,
-  "sandi_bic": "CENAIDJA",
-  "name": "BANK CENTRAL ASIA Tbk.",
-  "name_singkat": "BCA",
-  "code": "014",
-  "kode_kantor": "0397",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
-}</pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="endpoint-row">
-            <button type="button" class="endpoint-trigger" aria-expanded="false">
-              <span class="endpoint-left">
-                <span class="method-pill">GET</span>
-                <span class="endpoint-path">/logos/{bic}.png</span>
-              </span>
-              <span class="endpoint-summary">Aset logo bank PNG transparan seragam 128&times;128 px</span>
-              <i class="ph ph-caret-down endpoint-caret" aria-hidden="true"></i>
-            </button>
-            <div class="endpoint-drawer">
-              <div class="endpoint-drawer-inner">
-                <div class="drawer-bar">
-                  <a href="/logos/CENAIDJA.png" target="_blank" class="drawer-open-link">Lihat contoh logo BCA</a>
-                  <button type="button" class="mini-copy-btn" data-copy="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png">
-                    <i class="ph ph-copy" aria-hidden="true"></i>
-                    <span>Salin URL</span>
-                  </button>
-                </div>
-                <pre class="drawer-code">&lt;img src="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png" alt="Logo BCA" width="48" height="48" /&gt;</pre>
-              </div>
-            </div>
+          <div class="callout-action">
+            <a href="/docs/" class="btn-primary">Buka dokumentasi</a>
           </div>
         </div>
       </div>
@@ -437,7 +245,7 @@ print(bca["name_singkat"], bca["logo"])</pre>
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="logo.png" alt="Logo BankID.API" class="brand-mark-sm" width="26" height="26">
+        <img src="/logo.png" alt="Logo BankID.API" class="brand-mark-sm" width="26" height="26">
         <span>Data Sandi Bank BI &amp; OJK &middot; Update 17 Desember 2026</span>
       </div>
       <p class="footer-meta">
@@ -453,6 +261,6 @@ print(bca["name_singkat"], bca["logo"])</pre>
     <span id="toast-text">Berhasil disalin</span>
   </div>
 
-  <script src="index.js"></script>
+  <script src="/index.js"></script>
 </body>
 </html>

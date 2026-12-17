@@ -3,6 +3,7 @@ let banksData = [];
 let activeFilter = 'all';
 let isExpanded = false;
 let currentPreviewBank = null;
+let lastTesterJson = '';
 let toastTimer = null;
 
 const INITIAL_VISIBLE_LIMIT = 12;
@@ -27,7 +28,11 @@ const POPULAR_BICS = new Set([
   'SUNIIDJA', // SMBC Indonesia
 ]);
 
-// DOM
+// Shared DOM
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toast-text');
+
+// Landing DOM
 const searchInput = document.getElementById('search-input');
 const clearSearchBtn = document.getElementById('clear-search-btn');
 const bankGrid = document.getElementById('bank-grid');
@@ -35,10 +40,7 @@ const visibleCount = document.getElementById('visible-count');
 const totalCount = document.getElementById('total-count');
 const expandActions = document.getElementById('expand-actions');
 const showAllBtn = document.getElementById('show-all-btn');
-const toast = document.getElementById('toast');
-const toastText = document.getElementById('toast-text');
 
-// Hero inspector DOM
 const heroPreview = document.getElementById('hero-preview');
 const previewLogo = document.getElementById('preview-logo');
 const previewShort = document.getElementById('preview-short');
@@ -73,9 +75,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setupAccordion();
   setupCopyHandlers();
-  setupDirectoryEvents();
   setupScrollReveal();
-  fetchBanks();
+  setupDocsTester();
+  setupDocsToc();
+
+  if (bankGrid || heroPreview) {
+    setupDirectoryEvents();
+    fetchBanks();
+  }
 });
 
 // Sliding glider pill for segmented tab groups
@@ -95,7 +102,6 @@ function initGliderGroup(containerId, gliderId, buttonSelector, onSelect) {
   const activeBtn = buttons.find((b) => b.classList.contains('active')) || buttons[0];
   requestAnimationFrame(() => positionGlider(activeBtn));
 
-  // Reposition after web fonts finish loading or window resizes
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       const current = buttons.find((b) => b.classList.contains('active')) || buttons[0];
@@ -123,32 +129,34 @@ function initGliderGroup(containerId, gliderId, buttonSelector, onSelect) {
   });
 }
 
-// Fetch bank JSON
+// Fetch bank JSON for landing page
 async function fetchBanks() {
   try {
-    const res = await fetch('./api/banks.json');
+    const res = await fetch('/api/banks.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
 
     banksData = data.sort((a, b) => a.name_singkat.localeCompare(b.name_singkat, 'id'));
-    totalCount.textContent = banksData.length;
+    if (totalCount) totalCount.textContent = banksData.length;
 
     const initialBank = banksData.find((b) => b.sandi_bic === 'CENAIDJA') || banksData[0];
-    if (initialBank) {
+    if (initialBank && heroPreview) {
       updateHeroPreview(initialBank, false);
     }
 
-    renderDirectory();
+    if (bankGrid) renderDirectory();
   } catch (err) {
     console.error('Gagal memuat data bank:', err);
-    bankGrid.innerHTML = `
-      <div class="empty-state">
-        <i class="ph ph-warning-circle" aria-hidden="true"></i>
-        <h3>Data bank tidak dapat dimuat</h3>
-        <p>Periksa koneksi Anda atau jalankan build untuk membuat file API JSON.</p>
-      </div>
-    `;
-    expandActions.classList.add('hidden');
+    if (bankGrid) {
+      bankGrid.innerHTML = `
+        <div class="empty-state">
+          <i class="ph ph-warning-circle" aria-hidden="true"></i>
+          <h3>Data bank tidak dapat dimuat</h3>
+          <p>Periksa koneksi Anda atau jalankan build untuk membuat file API JSON.</p>
+        </div>
+      `;
+    }
+    if (expandActions) expandActions.classList.add('hidden');
   }
 }
 
@@ -157,7 +165,7 @@ function updateHeroPreview(bank, animate) {
   currentPreviewBank = bank;
 
   const apply = () => {
-    previewLogo.src = `./logos/${encodeURIComponent(bank.sandi_bic)}.png`;
+    previewLogo.src = `/logos/${encodeURIComponent(bank.sandi_bic)}.png`;
     previewLogo.alt = `Logo ${bank.name_singkat}`;
     previewShort.textContent = bank.name_singkat;
     previewLegal.textContent = bank.name;
@@ -181,7 +189,7 @@ function updateHeroPreview(bank, animate) {
 
 // Directory filtering & rendering
 function getFilteredBanks() {
-  const query = searchInput.value.trim().toLowerCase();
+  const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
   return banksData.filter((bank) => {
     if (activeFilter === 'popular' && !POPULAR_BICS.has(bank.sandi_bic)) {
@@ -213,10 +221,11 @@ function getFilteredBanks() {
 }
 
 function renderDirectory() {
+  if (!bankGrid) return;
   const matches = getFilteredBanks();
-  const query = searchInput.value.trim();
+  const query = searchInput ? searchInput.value.trim() : '';
 
-  visibleCount.textContent = matches.length;
+  if (visibleCount) visibleCount.textContent = matches.length;
 
   if (matches.length === 0) {
     bankGrid.innerHTML = `
@@ -226,7 +235,7 @@ function renderDirectory() {
         <p>Tidak ada hasil untuk "${escapeHTML(query)}". Coba cari dengan nama singkat, kode 3 digit, atau sandi BIC.</p>
       </div>
     `;
-    expandActions.classList.add('hidden');
+    if (expandActions) expandActions.classList.add('hidden');
     return;
   }
 
@@ -238,7 +247,7 @@ function renderDirectory() {
       <div class="bank-card-main">
         <div class="bank-logo-box">
           <img
-            src="./logos/${encodeURIComponent(bank.sandi_bic)}.png"
+            src="/logos/${encodeURIComponent(bank.sandi_bic)}.png"
             alt="Logo ${escapeHTML(bank.name_singkat)}"
             class="bank-logo"
             width="38"
@@ -271,53 +280,185 @@ function renderDirectory() {
     </article>
   `).join('');
 
-  if (query.length === 0 && activeFilter === 'all' && matches.length > INITIAL_VISIBLE_LIMIT) {
-    expandActions.classList.remove('hidden');
-    showAllBtn.innerHTML = isExpanded
-      ? `<span>Tampilkan lebih ringkas</span><i class="ph ph-caret-up" aria-hidden="true"></i>`
-      : `<span>Tampilkan semua ${matches.length} bank</span><i class="ph ph-caret-down" aria-hidden="true"></i>`;
-  } else {
-    expandActions.classList.add('hidden');
+  if (expandActions && showAllBtn) {
+    if (query.length === 0 && activeFilter === 'all' && matches.length > INITIAL_VISIBLE_LIMIT) {
+      expandActions.classList.remove('hidden');
+      showAllBtn.innerHTML = isExpanded
+        ? `<span>Tampilkan lebih ringkas</span><i class="ph ph-caret-up" aria-hidden="true"></i>`
+        : `<span>Tampilkan semua ${matches.length} bank</span><i class="ph ph-caret-down" aria-hidden="true"></i>`;
+    } else {
+      expandActions.classList.add('hidden');
+    }
   }
 }
 
 function setupDirectoryEvents() {
-  searchInput.addEventListener('input', () => {
-    clearSearchBtn.classList.toggle('hidden', searchInput.value.trim().length === 0);
-    renderDirectory();
-  });
+  if (searchInput && clearSearchBtn) {
+    searchInput.addEventListener('input', () => {
+      clearSearchBtn.classList.toggle('hidden', searchInput.value.trim().length === 0);
+      renderDirectory();
+    });
 
-  clearSearchBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    clearSearchBtn.classList.add('hidden');
-    renderDirectory();
-    searchInput.focus();
-  });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderDirectory();
+      searchInput.focus();
+    });
+  }
 
-  showAllBtn.addEventListener('click', () => {
-    isExpanded = !isExpanded;
-    renderDirectory();
-    if (!isExpanded) {
-      document.getElementById('directory').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-
-  // Event delegation for card copy buttons
-  bankGrid.addEventListener('click', (e) => {
-    const codeBtn = e.target.closest('.copy-code-btn');
-    if (codeBtn) {
-      copyText(codeBtn.dataset.code, `Kode ${codeBtn.dataset.name} (${codeBtn.dataset.code}) disalin`);
-      return;
-    }
-
-    const jsonBtn = e.target.closest('.copy-json-btn');
-    if (jsonBtn) {
-      const bank = banksData.find((b) => b.sandi_bic === jsonBtn.dataset.bic);
-      if (bank) {
-        copyText(JSON.stringify(bank, null, 2), `JSON ${bank.name_singkat} disalin`);
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', () => {
+      isExpanded = !isExpanded;
+      renderDirectory();
+      if (!isExpanded) {
+        document.getElementById('directory').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    });
+  }
+
+  if (bankGrid) {
+    bankGrid.addEventListener('click', (e) => {
+      const codeBtn = e.target.closest('.copy-code-btn');
+      if (codeBtn) {
+        copyText(codeBtn.dataset.code, `Kode ${codeBtn.dataset.name} (${codeBtn.dataset.code}) disalin`);
+        return;
+      }
+
+      const jsonBtn = e.target.closest('.copy-json-btn');
+      if (jsonBtn) {
+        const bank = banksData.find((b) => b.sandi_bic === jsonBtn.dataset.bic);
+        if (bank) {
+          copyText(JSON.stringify(bank, null, 2), `JSON ${bank.name_singkat} disalin`);
+        }
+      }
+    });
+  }
+}
+
+// Docs Page: Live Interactive Endpoint Tester
+function setupDocsTester() {
+  const form = document.getElementById('api-tester-form');
+  if (!form) return;
+
+  const modeEl = document.getElementById('tester-mode');
+  const valueEl = document.getElementById('tester-value');
+  const resolvedUrlEl = document.getElementById('tester-resolved-url');
+  const statusEl = document.getElementById('tester-status');
+  const previewWrap = document.getElementById('tester-logo-preview');
+  const logoImg = document.getElementById('tester-logo-img');
+  const shortEl = document.getElementById('tester-bank-short');
+  const nameEl = document.getElementById('tester-bank-name');
+  const outputEl = document.getElementById('tester-output');
+  const copyJsonBtn = document.getElementById('tester-copy-json');
+
+  lastTesterJson = outputEl.textContent.trim();
+
+  modeEl.addEventListener('change', () => {
+    const mode = modeEl.value;
+    if (mode === 'all') {
+      valueEl.disabled = true;
+      valueEl.value = '';
+      valueEl.placeholder = 'Tidak perlu parameter';
+    } else if (mode === 'bic') {
+      valueEl.disabled = false;
+      if (!valueEl.value || /^\d+$/.test(valueEl.value)) valueEl.value = 'SWAGIDJ1';
+      valueEl.placeholder = 'Cth: CENAIDJA atau SWAGIDJ1';
+    } else {
+      valueEl.disabled = false;
+      if (!valueEl.value || !/^\d+$/.test(valueEl.value)) valueEl.value = '014';
+      valueEl.placeholder = 'Cth: 014, 008, 405';
     }
   });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const mode = modeEl.value;
+    const rawVal = valueEl.value.trim();
+
+    let path = '/api/banks.json';
+    if (mode === 'code') {
+      const code = rawVal.replace(/[^0-9]/g, '').padStart(3, '0');
+      valueEl.value = code;
+      path = `/api/banks/code/${encodeURIComponent(code)}.json`;
+    } else if (mode === 'bic') {
+      const bic = rawVal.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      valueEl.value = bic;
+      path = `/api/banks/bic/${encodeURIComponent(bic)}.json`;
+    }
+
+    resolvedUrlEl.textContent = path;
+    statusEl.classList.remove('is-error');
+    statusEl.textContent = 'Memuat...';
+
+    try {
+      const res = await fetch(path);
+      if (!res.ok) {
+        statusEl.textContent = `${res.status} Tidak ditemukan`;
+        statusEl.classList.add('is-error');
+        previewWrap.classList.add('hidden');
+        const errPayload = JSON.stringify({ error: 'Bank tidak ditemukan', path }, null, 2);
+        lastTesterJson = errPayload;
+        outputEl.textContent = errPayload;
+        return;
+      }
+
+      const data = await res.json();
+      statusEl.textContent = '200 OK';
+
+      if (Array.isArray(data)) {
+        previewWrap.classList.add('hidden');
+        const previewSlice = data.slice(0, 3);
+        const formatted = JSON.stringify(previewSlice, null, 2) + `\n// ...total ${data.length} bank di /api/banks.json`;
+        lastTesterJson = JSON.stringify(data, null, 2);
+        outputEl.textContent = formatted;
+      } else {
+        previewWrap.classList.remove('hidden');
+        logoImg.src = `/logos/${encodeURIComponent(data.sandi_bic)}.png`;
+        logoImg.alt = `Logo ${data.name_singkat}`;
+        shortEl.textContent = `${data.name_singkat} (${data.code})`;
+        nameEl.textContent = data.name;
+        const formatted = JSON.stringify(data, null, 2);
+        lastTesterJson = formatted;
+        outputEl.textContent = formatted;
+      }
+    } catch (err) {
+      statusEl.textContent = 'Gagal memuat';
+      statusEl.classList.add('is-error');
+      previewWrap.classList.add('hidden');
+      outputEl.textContent = String(err);
+    }
+  });
+
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener('click', () => {
+      if (lastTesterJson) copyText(lastTesterJson, 'Respons JSON disalin');
+    });
+  }
+}
+
+// Docs Page: Active Table of Contents scroll spy
+function setupDocsToc() {
+  const toc = document.getElementById('docs-toc');
+  if (!toc || !('IntersectionObserver' in window)) return;
+
+  const links = Array.from(toc.querySelectorAll('.toc-link'));
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+      });
+    },
+    { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
 }
 
 // Endpoint Accordion
@@ -342,7 +483,7 @@ function setupAccordion() {
   });
 }
 
-// Copy buttons across hero, integration, and endpoints
+// Copy buttons across landing & docs
 function setupCopyHandlers() {
   if (heroCopyJsonBtn) {
     heroCopyJsonBtn.addEventListener('click', () => {
@@ -379,6 +520,7 @@ function setupCopyHandlers() {
 // Scroll Reveal via IntersectionObserver (no window scroll listener)
 function setupScrollReveal() {
   const sections = document.querySelectorAll('.reveal');
+  if (!sections.length) return;
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sections.forEach((s) => s.classList.add('is-visible'));
     return;
@@ -426,6 +568,7 @@ function fallbackCopy(value, message) {
 }
 
 function showToast(message) {
+  if (!toast || !toastText) return;
   toastText.textContent = message;
   toast.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
