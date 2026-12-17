@@ -1,145 +1,208 @@
-// Global State
+// State
 let banksData = [];
-let filteredBanks = [];
+let activeFilter = 'all';
 let isExpanded = false;
+let currentPreviewBank = null;
+let toastTimer = null;
 
-// DOM Elements
+const INITIAL_VISIBLE_LIMIT = 12;
+const POPULAR_BICS = new Set([
+  'CENAIDJA', // BCA
+  'BMRIIDJA', // Mandiri
+  'BRINIDJA', // BRI
+  'BNINIDJA', // BNI
+  'BSMDIDJA', // BSI
+  'BTANIDJA', // BTN
+  'BNIAIDJA', // CIMB Niaga
+  'BDINIDJA', // Danamon
+  'BBBAIDJA', // Permata
+  'JAGBIDJA', // Bank Jago
+  'SSPIIDJA', // SeaBank
+  'BBLUIDJA', // BCA Digital (blu)
+  'FAMAIDJ1', // Superbank
+  'ALOBIDJA', // Allo Bank
+  'JSABIDJ1', // Bank Saqu
+  'SWAGIDJ1', // BSN
+  'BDKIIDJ1', // Bank Jakarta
+  'SUNIIDJA', // SMBC Indonesia
+]);
+
+// DOM
 const searchInput = document.getElementById('search-input');
 const clearSearchBtn = document.getElementById('clear-search-btn');
 const bankGrid = document.getElementById('bank-grid');
-const bankGridWrapper = document.getElementById('bank-grid-wrapper');
-const showAllBtn = document.getElementById('show-all-btn');
-const expandActions = document.getElementById('expand-actions');
 const visibleCount = document.getElementById('visible-count');
 const totalCount = document.getElementById('total-count');
-const terminalCode = document.getElementById('json-response');
+const expandActions = document.getElementById('expand-actions');
+const showAllBtn = document.getElementById('show-all-btn');
 const toast = document.getElementById('toast');
-const tabButtons = document.querySelectorAll('.tab-btn');
-const tabContents = document.querySelectorAll('.tab-content');
+const toastText = document.getElementById('toast-text');
 
-// Initialize App
+// Hero inspector DOM
+const heroPreview = document.getElementById('hero-preview');
+const previewLogo = document.getElementById('preview-logo');
+const previewShort = document.getElementById('preview-short');
+const previewLegal = document.getElementById('preview-legal');
+const previewCode = document.getElementById('preview-code');
+const previewBic = document.getElementById('preview-bic');
+const previewOffice = document.getElementById('preview-office');
+const previewUrl = document.getElementById('preview-url');
+const heroCopyJsonBtn = document.getElementById('hero-copy-json');
+const heroCopyUrlBtn = document.getElementById('hero-copy-url');
+
+// Init
 document.addEventListener('DOMContentLoaded', () => {
-  fetchBanks();
-  setupEventListeners();
-});
-
-// Fetch Banks JSON
-async function fetchBanks() {
-  try {
-    // Fetch from relative path (will resolve to localhost/api/banks.json in dev, or domain/api/banks.json in prod)
-    const response = await fetch('./api/banks.json');
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    banksData = await response.json();
-    filteredBanks = [...banksData];
-    
-    // Sort alphabetically by short name
-    banksData.sort((a, b) => a.name_singkat.localeCompare(b.name_singkat));
-    filteredBanks = [...banksData];
-
-    totalCount.textContent = banksData.length;
-    renderBankGrid();
-    
-    // Set initial response in terminal to Bank Jago or BCA (some popular bank)
-    const jago = banksData.find(b => b.code === '542') || banksData[0];
-    updateTerminalResponse(jago);
-  } catch (error) {
-    console.error('Error fetching banks:', error);
-    bankGrid.innerHTML = `
-      <div class="no-results">
-        <i data-lucide="alert-triangle" class="no-results-icon" style="color: #ef4444;"></i>
-        <p style="font-weight: 600;">Gagal memuat data bank</p>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Pastikan Anda telah menjalankan perintah build: <code>npm run build</code></p>
-      </div>
-    `;
-    lucide.createIcons();
-  }
-}
-
-// Setup Event Listeners
-function setupEventListeners() {
-  // Search Input
-  searchInput.addEventListener('input', handleSearch);
-  
-  // Clear Search
-  clearSearchBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    clearSearchBtn.classList.add('hidden');
-    filteredBanks = [...banksData];
-    if (!isExpanded) {
-      bankGridWrapper.classList.remove('expanded');
-    }
-    expandActions.style.display = 'flex';
-    renderBankGrid();
-    searchInput.focus();
+  initGliderGroup('hero-switcher', 'hero-glider', '.switcher-btn', (btn) => {
+    const bic = btn.dataset.bic;
+    const bank = banksData.find((b) => b.sandi_bic === bic);
+    if (bank) updateHeroPreview(bank, true);
   });
 
-  // Show All / Collapsible Directory Toggle
-  showAllBtn.addEventListener('click', () => {
-    isExpanded = !isExpanded;
-    if (isExpanded) {
-      bankGridWrapper.classList.add('expanded');
-      showAllBtn.innerHTML = `<i data-lucide="chevrons-up" class="btn-icon-left"></i>Tampilkan Lebih Sedikit`;
-    } else {
-      bankGridWrapper.classList.remove('expanded');
-      showAllBtn.innerHTML = `<i data-lucide="chevrons-down" class="btn-icon-left"></i>Lihat Semua Bank`;
-      // Scroll back to directory header when collapsing
-      document.getElementById('directory').scrollIntoView({ behavior: 'smooth' });
-    }
-    lucide.createIcons();
+  initGliderGroup('filter-tabs', 'filter-glider', '.filter-btn', (btn) => {
+    activeFilter = btn.dataset.filter;
+    isExpanded = false;
+    renderDirectory();
   });
 
-  // Tab Buttons for Code Playground
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const tabId = e.target.getAttribute('data-tab');
-      
-      // Update buttons
-      tabButtons.forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      
-      // Update contents
-      tabContents.forEach(content => {
-        content.classList.remove('active');
-        if (content.id === `tab-${tabId}`) {
-          content.classList.add('active');
-        }
-      });
+  initGliderGroup('code-tabs', 'code-glider', '.code-tab', (btn) => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.code-panel').forEach((panel) => {
+      panel.classList.toggle('active', panel.id === `panel-${tab}`);
     });
   });
 
-  // Global click delegator for Copy Buttons
-  document.body.addEventListener('click', (e) => {
-    // Handle main copy buttons in playground
-    if (e.target.classList.contains('copy-btn') || e.target.closest('.copy-btn')) {
-      const btn = e.target.classList.contains('copy-btn') ? e.target : e.target.closest('.copy-btn');
-      const targetId = btn.getAttribute('data-target');
-      const targetCode = document.getElementById(targetId);
-      if (targetCode) {
-        copyToClipboard(targetCode.textContent);
-      }
-    }
+  setupAccordion();
+  setupCopyHandlers();
+  setupDirectoryEvents();
+  setupScrollReveal();
+  fetchBanks();
+});
+
+// Sliding glider pill for segmented tab groups
+function initGliderGroup(containerId, gliderId, buttonSelector, onSelect) {
+  const container = document.getElementById(containerId);
+  const glider = document.getElementById(gliderId);
+  if (!container || !glider) return;
+
+  const buttons = Array.from(container.querySelectorAll(buttonSelector));
+
+  const positionGlider = (target) => {
+    if (!target) return;
+    glider.style.width = `${target.offsetWidth}px`;
+    glider.style.transform = `translateX(${target.offsetLeft}px)`;
+  };
+
+  const activeBtn = buttons.find((b) => b.classList.contains('active')) || buttons[0];
+  requestAnimationFrame(() => positionGlider(activeBtn));
+
+  // Reposition after web fonts finish loading or window resizes
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const current = buttons.find((b) => b.classList.contains('active')) || buttons[0];
+      positionGlider(current);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    const current = buttons.find((b) => b.classList.contains('active')) || buttons[0];
+    positionGlider(current);
+  });
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('active')) return;
+      buttons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      positionGlider(btn);
+      onSelect(btn);
+    });
   });
 }
 
-// Handle Search Filter
-function handleSearch(e) {
-  const query = e.target.value.toLowerCase().trim();
-  
-  if (query.length > 0) {
-    clearSearchBtn.classList.remove('hidden');
-    bankGridWrapper.classList.add('expanded');
-    expandActions.style.display = 'none';
-  } else {
-    clearSearchBtn.classList.add('hidden');
-    if (!isExpanded) {
-      bankGridWrapper.classList.remove('expanded');
+// Fetch bank JSON
+async function fetchBanks() {
+  try {
+    const res = await fetch('./api/banks.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    banksData = data.sort((a, b) => a.name_singkat.localeCompare(b.name_singkat, 'id'));
+    totalCount.textContent = banksData.length;
+
+    const initialBank = banksData.find((b) => b.sandi_bic === 'CENAIDJA') || banksData[0];
+    if (initialBank) {
+      updateHeroPreview(initialBank, false);
     }
-    expandActions.style.display = 'flex';
+
+    renderDirectory();
+  } catch (err) {
+    console.error('Gagal memuat data bank:', err);
+    bankGrid.innerHTML = `
+      <div class="empty-state">
+        <i class="ph ph-warning-circle" aria-hidden="true"></i>
+        <h3>Data bank tidak dapat dimuat</h3>
+        <p>Periksa koneksi Anda atau jalankan build untuk membuat file API JSON.</p>
+      </div>
+    `;
+    expandActions.classList.add('hidden');
+  }
+}
+
+// Hero Inspector update with subtle swap transition
+function updateHeroPreview(bank, animate) {
+  currentPreviewBank = bank;
+
+  const apply = () => {
+    previewLogo.src = `./logos/${encodeURIComponent(bank.sandi_bic)}.png`;
+    previewLogo.alt = `Logo ${bank.name_singkat}`;
+    previewShort.textContent = bank.name_singkat;
+    previewLegal.textContent = bank.name;
+    previewCode.textContent = bank.code;
+    previewBic.textContent = bank.sandi_bic;
+    previewOffice.textContent = bank.kode_kantor;
+    previewUrl.textContent = `/api/banks/code/${bank.code}.json`;
+  };
+
+  if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    apply();
+    return;
   }
 
-  filteredBanks = banksData.filter(bank => {
+  heroPreview.classList.add('is-swapping');
+  setTimeout(() => {
+    apply();
+    heroPreview.classList.remove('is-swapping');
+  }, 150);
+}
+
+// Directory filtering & rendering
+function getFilteredBanks() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  return banksData.filter((bank) => {
+    if (activeFilter === 'popular' && !POPULAR_BICS.has(bank.sandi_bic)) {
+      return false;
+    }
+    if (activeFilter === 'syariah') {
+      const text = `${bank.name} ${bank.name_singkat}`.toLowerCase();
+      if (!text.includes('syariah') && !text.includes('uus') && bank.sandi_bic !== 'BSMDIDJA' && bank.sandi_bic !== 'SWAGIDJ1' && bank.sandi_bic !== 'MUABIDJA') {
+        return false;
+      }
+    }
+    if (activeFilter === 'bpd') {
+      const text = `${bank.name} ${bank.name_singkat}`.toLowerCase();
+      const isBpd =
+        text.includes('bpd') ||
+        text.includes('pembangunan daerah') ||
+        ['BDKIIDJ1', 'SYDKIDJ1', 'PDSBIDJ1', 'SYSBIDJ1', 'PDWSIDJ1', 'SYWSIDJ1', 'SYACIDJ1', 'SYJBIDJ1'].includes(bank.sandi_bic);
+      if (!isBpd) return false;
+    }
+
+    if (!query) return true;
     return (
       bank.name.toLowerCase().includes(query) ||
       bank.name_singkat.toLowerCase().includes(query) ||
@@ -147,123 +210,236 @@ function handleSearch(e) {
       bank.sandi_bic.toLowerCase().includes(query)
     );
   });
-
-  renderBankGrid();
 }
 
-// Render Bank Cards Grid
-function renderBankGrid() {
-  visibleCount.textContent = filteredBanks.length;
-  
-  if (filteredBanks.length === 0) {
+function renderDirectory() {
+  const matches = getFilteredBanks();
+  const query = searchInput.value.trim();
+
+  visibleCount.textContent = matches.length;
+
+  if (matches.length === 0) {
     bankGrid.innerHTML = `
-      <div class="no-results">
-        <i data-lucide="search-x" class="no-results-icon"></i>
-        <p style="font-weight: 600;">Bank tidak ditemukan</p>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">Coba cari kata kunci lain seperti "Mandiri", "BCA", atau kode "009".</p>
+      <div class="empty-state">
+        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+        <h3>Bank tidak ditemukan</h3>
+        <p>Tidak ada hasil untuk "${escapeHTML(query)}". Coba cari dengan nama singkat, kode 3 digit, atau sandi BIC.</p>
       </div>
     `;
-    lucide.createIcons();
+    expandActions.classList.add('hidden');
     return;
   }
 
-  // Populate cards
-  bankGrid.innerHTML = filteredBanks.map(bank => {
-    return `
-      <div class="bank-card" id="bank-card-${bank.no}">
-        <div class="card-top">
-          <span class="bank-code-badge">${bank.code}</span>
-          <div class="bank-actions">
-            <button class="card-action-btn copy-json-btn" data-no="${bank.no}" title="Salin JSON Bank">
-              <i data-lucide="copy"></i>
-            </button>
-            <button class="card-action-btn view-json-btn" data-no="${bank.no}" title="Lihat di Playground">
-              <i data-lucide="terminal"></i>
-            </button>
-          </div>
+  const showAll = isExpanded || query.length > 0 || activeFilter !== 'all';
+  const items = showAll ? matches : matches.slice(0, INITIAL_VISIBLE_LIMIT);
+
+  bankGrid.innerHTML = items.map((bank) => `
+    <article class="bank-card">
+      <div class="bank-card-main">
+        <div class="bank-logo-box">
+          <img
+            src="./logos/${encodeURIComponent(bank.sandi_bic)}.png"
+            alt="Logo ${escapeHTML(bank.name_singkat)}"
+            class="bank-logo"
+            width="38"
+            height="38"
+            loading="lazy"
+            decoding="async"
+          >
         </div>
-        <div class="bank-identity">
-          <div class="bank-logo-box">
-            <img src="./logos/${encodeURIComponent(bank.sandi_bic)}.png" alt="Logo ${escapeHTML(bank.name_singkat)}" class="bank-logo" loading="lazy" decoding="async">
-          </div>
-          <div class="bank-info">
-            <h3 class="bank-short-name">${escapeHTML(bank.name_singkat)}</h3>
-            <p class="bank-full-name">${escapeHTML(bank.name)}</p>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <div class="bank-bic-code">BIC: <span>${escapeHTML(bank.sandi_bic)}</span></div>
-          <div class="bank-office-code">Kantor: <span>${escapeHTML(bank.kode_kantor)}</span></div>
+        <div class="bank-titles">
+          <h3 class="bank-short" title="${escapeHTML(bank.name_singkat)}">${escapeHTML(bank.name_singkat)}</h3>
+          <p class="bank-full" title="${escapeHTML(bank.name)}">${escapeHTML(bank.name)}</p>
         </div>
       </div>
-    `;
-  }).join('');
 
-  lucide.createIcons();
+      <div class="bank-card-foot">
+        <div class="bank-codes">
+          <span class="code-chip" title="Kode transfer bank">${escapeHTML(bank.code)}</span>
+          <span class="bic-text" title="Sandi BIC">${escapeHTML(bank.sandi_bic)}</span>
+        </div>
+        <div class="bank-card-actions">
+          <button type="button" class="card-btn copy-code-btn" data-code="${escapeHTML(bank.code)}" data-name="${escapeHTML(bank.name_singkat)}" title="Salin kode ${escapeHTML(bank.code)}">
+            <i class="ph ph-copy" aria-hidden="true"></i>
+            <span>Kode</span>
+          </button>
+          <button type="button" class="card-btn copy-json-btn" data-bic="${escapeHTML(bank.sandi_bic)}" title="Salin JSON ${escapeHTML(bank.name_singkat)}">
+            <span>JSON</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
 
-  // Attach card event listeners
-  document.querySelectorAll('.copy-json-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const no = parseInt(btn.getAttribute('data-no'));
-      const bank = banksData.find(b => b.no === no);
-      if (bank) {
-        copyToClipboard(JSON.stringify(bank, null, 2));
-      }
-    });
-  });
-
-  document.querySelectorAll('.view-json-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const no = parseInt(btn.getAttribute('data-no'));
-      const bank = banksData.find(b => b.no === no);
-      if (bank) {
-        updateTerminalResponse(bank);
-        // Scroll to playground smoothly
-        document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-}
-
-// Update Simulated Response in Terminal Mockup
-function updateTerminalResponse(bank) {
-  const jsonStr = JSON.stringify(bank, null, 2);
-  terminalCode.textContent = jsonStr;
-  
-  // Re-highlight using Prism
-  if (window.Prism) {
-    Prism.highlightElement(terminalCode);
+  if (query.length === 0 && activeFilter === 'all' && matches.length > INITIAL_VISIBLE_LIMIT) {
+    expandActions.classList.remove('hidden');
+    showAllBtn.innerHTML = isExpanded
+      ? `<span>Tampilkan lebih ringkas</span><i class="ph ph-caret-up" aria-hidden="true"></i>`
+      : `<span>Tampilkan semua ${matches.length} bank</span><i class="ph ph-caret-down" aria-hidden="true"></i>`;
+  } else {
+    expandActions.classList.add('hidden');
   }
 }
 
-// Copy to Clipboard Utility
-function copyToClipboard(text) {
-  navigator.clipboard.writeText(text).then(() => {
-    showToast();
-  }).catch(err => {
-    console.error('Failed to copy text: ', err);
+function setupDirectoryEvents() {
+  searchInput.addEventListener('input', () => {
+    clearSearchBtn.classList.toggle('hidden', searchInput.value.trim().length === 0);
+    renderDirectory();
+  });
+
+  clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    clearSearchBtn.classList.add('hidden');
+    renderDirectory();
+    searchInput.focus();
+  });
+
+  showAllBtn.addEventListener('click', () => {
+    isExpanded = !isExpanded;
+    renderDirectory();
+    if (!isExpanded) {
+      document.getElementById('directory').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // Event delegation for card copy buttons
+  bankGrid.addEventListener('click', (e) => {
+    const codeBtn = e.target.closest('.copy-code-btn');
+    if (codeBtn) {
+      copyText(codeBtn.dataset.code, `Kode ${codeBtn.dataset.name} (${codeBtn.dataset.code}) disalin`);
+      return;
+    }
+
+    const jsonBtn = e.target.closest('.copy-json-btn');
+    if (jsonBtn) {
+      const bank = banksData.find((b) => b.sandi_bic === jsonBtn.dataset.bic);
+      if (bank) {
+        copyText(JSON.stringify(bank, null, 2), `JSON ${bank.name_singkat} disalin`);
+      }
+    }
   });
 }
 
-// Show Toast Alert
-function showToast() {
-  toast.classList.add('show');
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2000);
+// Endpoint Accordion
+function setupAccordion() {
+  const rows = Array.from(document.querySelectorAll('.endpoint-row'));
+  rows.forEach((row) => {
+    const trigger = row.querySelector('.endpoint-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const willOpen = !row.classList.contains('open');
+      rows.forEach((other) => {
+        other.classList.remove('open');
+        const otherTrigger = other.querySelector('.endpoint-trigger');
+        if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        row.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 }
 
-// Escape HTML entities to prevent XSS
-function escapeHTML(str) {
-  return str.replace(/[&<>'"]/g, 
-    tag => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      "'": '&#39;',
-      '"': '&quot;'
-    }[tag] || tag)
+// Copy buttons across hero, integration, and endpoints
+function setupCopyHandlers() {
+  if (heroCopyJsonBtn) {
+    heroCopyJsonBtn.addEventListener('click', () => {
+      if (!currentPreviewBank) return;
+      copyText(JSON.stringify(currentPreviewBank, null, 2), `JSON ${currentPreviewBank.name_singkat} disalin`);
+    });
+  }
+
+  if (heroCopyUrlBtn) {
+    heroCopyUrlBtn.addEventListener('click', () => {
+      if (!currentPreviewBank) return;
+      const fullUrl = `https://list-bank-indonesia.vercel.app/api/banks/code/${currentPreviewBank.code}.json`;
+      copyText(fullUrl, 'URL endpoint disalin');
+    });
+  }
+
+  const copyActiveCodeBtn = document.getElementById('copy-active-code');
+  if (copyActiveCodeBtn) {
+    copyActiveCodeBtn.addEventListener('click', () => {
+      const activePanel = document.querySelector('.code-panel.active');
+      if (activePanel) {
+        copyText(activePanel.textContent.trim(), 'Contoh kode disalin');
+      }
+    });
+  }
+
+  document.body.addEventListener('click', (e) => {
+    const copyEl = e.target.closest('[data-copy]');
+    if (!copyEl) return;
+    copyText(copyEl.dataset.copy, 'URL disalin');
+  });
+}
+
+// Scroll Reveal via IntersectionObserver (no window scroll listener)
+function setupScrollReveal() {
+  const sections = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sections.forEach((s) => s.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
   );
+
+  sections.forEach((s) => observer.observe(s));
+}
+
+// Clipboard + Toast
+function copyText(value, message) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(value).then(() => showToast(message)).catch(() => fallbackCopy(value, message));
+  } else {
+    fallbackCopy(value, message);
+  }
+}
+
+function fallbackCopy(value, message) {
+  const textarea = document.createElement('textarea');
+  textarea.value = value;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand('copy');
+    showToast(message);
+  } catch (err) {
+    console.error('Gagal menyalin:', err);
+  }
+  document.body.removeChild(textarea);
+}
+
+function showToast(message) {
+  toastText.textContent = message;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2200);
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>'"]/g, (tag) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;',
+  }[tag] || tag));
 }
