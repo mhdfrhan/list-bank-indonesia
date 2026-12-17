@@ -2,7 +2,8 @@
   "no": 73,
   "sandi_bic": "NANOIDJ1",
   "name": "BANK NANO SYARIAH",
-  "name_singkat": "BANK NANO SYARIAH",
+  "name_singkat": "NANO BANK",
   "code": "253",
-  "kode_kantor": "0015"
+  "kode_kantor": "0015",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/NANOIDJ1.png"
 }

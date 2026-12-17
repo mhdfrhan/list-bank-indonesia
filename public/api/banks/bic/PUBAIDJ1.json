@@ -1,8 +1,9 @@
 {
   "no": 15,
   "sandi_bic": "PUBAIDJ1",
-  "name": "BANK BTPN SYARIAH",
+  "name": "BANK BTPN SYARIAH, Tbk",
   "name_singkat": "BANK BTPN SYARIAH",
   "code": "547",
-  "kode_kantor": "0046"
+  "kode_kantor": "0046",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PUBAIDJ1.png"
 }

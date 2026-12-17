@@ -4,5 +4,6 @@
   "name": "BANK NEGARA INDONESIA (PERSERO)",
   "name_singkat": "BANK BNI",
   "code": "009",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BNINIDJA.png"
 }

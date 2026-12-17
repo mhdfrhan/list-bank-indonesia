@@ -1,8 +1,9 @@
 {
-  "no": 113,
+  "no": 112,
   "sandi_bic": "SUNIIDJA",
-  "name": "BANK SMBC INDONESIA",
+  "name": "BANK SMBC INDONESIA Tbk",
   "name_singkat": "BANK SMBC",
   "code": "213",
-  "kode_kantor": "0101"
+  "kode_kantor": "0101",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SUNIIDJA.png"
 }

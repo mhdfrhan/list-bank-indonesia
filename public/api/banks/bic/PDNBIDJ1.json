@@ -1,8 +1,9 @@
 {
   "no": 58,
   "sandi_bic": "PDNBIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH NTB SYARIAH",
-  "name_singkat": "BPD NTB SYARIAH",
+  "name": "BANK PEMBANGUNAN DAERAH NUSA TENGGARA BARAT SYARIAH",
+  "name_singkat": "BANK NTB SYARIAH",
   "code": "128",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDNBIDJ1.png"
 }

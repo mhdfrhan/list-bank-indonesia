@@ -1,8 +1,9 @@
 {
   "no": 46,
   "sandi_bic": "MASDIDJ1",
-  "name": "BANK MASPION",
-  "name_singkat": "BANK MASPION",
+  "name": "BANK KASIKORN INDONESIA Tbk",
+  "name_singkat": "KBANK INDONESIA",
   "code": "157",
-  "kode_kantor": "0018"
+  "kode_kantor": "0018",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/MASDIDJ1.png"
 }

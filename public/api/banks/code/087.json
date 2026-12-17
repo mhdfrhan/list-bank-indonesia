@@ -4,5 +4,6 @@
   "name": "BANK HSBC INDONESIA",
   "name_singkat": "BANK HSBC INDONESIA",
   "code": "087",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/HSBCIDJA.png"
 }

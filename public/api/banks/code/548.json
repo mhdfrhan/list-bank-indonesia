@@ -1,8 +1,9 @@
 {
   "no": 45,
   "sandi_bic": "BMSEIDJA",
-  "name": "BANK MULTI ARTA SENTOSA",
+  "name": "BANK MULTIARTA SENTOSA Tbk",
   "name_singkat": "BANK MAS",
   "code": "548",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BMSEIDJA.png"
 }

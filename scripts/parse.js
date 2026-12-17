@@ -9,20 +9,42 @@ const apiDir = path.join(publicDir, 'api');
 const codeDir = path.join(apiDir, 'banks', 'code');
 const bicDir = path.join(apiDir, 'banks', 'bic');
 
+const BASE_URL = 'https://list-bank-indonesia.vercel.app';
+
 // Short name starting prefixes
 const shortNamePrefixes = [
-  "BANK", "BPD", "BCA", "BI", "BRI", "BSI", "BTMU", "BTN", "BUKOPIN", 
-  "CHINA", "CITIBANK", "CTBC", "DBS", "DEUTSCHE", "JPMORGAN", "MNC", 
-  "PANIN", "STANDCHARD", "UOB", "KROM", "SUPER", "ANZ", "BAG", "ALLO", 
+  "BANK", "BPD", "BCA", "BI", "BRI", "BSI", "BTMU", "BTN", "BUKOPIN",
+  "CHINA", "CITIBANK", "CTBC", "DBS", "DEUTSCHE", "JPMORGAN", "MNC",
+  "PANIN", "STANDCHARD", "UOB", "KROM", "SUPER", "ANZ", "BAG", "ALLO",
   "BOC", "BBA", "BOA"
 ];
 
-// Manual overrides for specific bank names/short names
+// Manual overrides keyed by sandi_bic for exact official/short names
 const overrides = {
-  68: { name: "PT. BANK DIGITAL BCA", name_singkat: "BANK DIGITAL BCA" },
-  77: { name: "PT. BANK KB BUKOPIN SYARIAH", name_singkat: "BANK KB BUKOPIN SYARIAH" },
-  85: { name: "PT. BANK BNP PARIBAS INDONESIA", name_singkat: "BNP PARIBAS" },
-  124: { name: "STANDARD CHARTERED BANK", name_singkat: "STANDCHARD" }
+  ALOBIDJA: { name: "ALLO BANK INDONESIA TBK", name_singkat: "ALLO BANK INDONESIA" },
+  BBLUIDJA: { name: "BANK DIGITAL BCA", name_singkat: "BCA DIGITAL" },
+  BBUKIDJA: { name: "BANK KB INDONESIA Tbk", name_singkat: "KB INDONESIA" },
+  BDKIIDJ1: { name: "BANK DKI (BANK JAKARTA)", name_singkat: "BANK JAKARTA" },
+  BNPAIDJA: { name: "BANK BNP PARIBAS INDONESIA", name_singkat: "BNP PARIBAS" },
+  BOTKIDJX: { name: "MUFG BANK, LTD", name_singkat: "MUFG" },
+  BSYAIDJA: { name: "BANK BCA SYARIAH", name_singkat: "BANK BCA SYARIAH" },
+  HBNIIDJA: { name: "BANK HIBANK INDONESIA", name_singkat: "HIBANK" },
+  JSABIDJ1: { name: "BANK SAQU INDONESIA", name_singkat: "BANK SAQU" },
+  MASDIDJ1: { name: "BANK KASIKORN INDONESIA Tbk", name_singkat: "KBANK INDONESIA" },
+  NANOIDJ1: { name: "BANK NANO SYARIAH", name_singkat: "NANO BANK" },
+  PDBBIDJ1: { name: "BANK PEMBANGUNAN DAERAH BANTEN", name_singkat: "BANK BANTEN" },
+  PDJBIDJA: { name: "BANK PEMBANGUNAN DAERAH JABAR DAN BANTEN", name_singkat: "BANK BJB" },
+  PDKTIDJ1: { name: "BANK PEMBANGUNAN DAERAH KALTIM DAN KALTARA", name_singkat: "BANK KALTIMTARA" },
+  PDMLIDJ1: { name: "BANK PEMBANGUNAN DAERAH MALUKU DAN MALUKU UTARA", name_singkat: "BANK MALUKU MALUT" },
+  PDNBIDJ1: { name: "BANK PEMBANGUNAN DAERAH NUSA TENGGARA BARAT SYARIAH", name_singkat: "BANK NTB SYARIAH" },
+  PDRIIDJA: { name: "BANK PEMBANGUNAN DAERAH RIAU KEPRI SYARIAH", name_singkat: "BANK RIAU KEPRI SYARIAH" },
+  PDSBIDJ1: { name: "BANK NAGARI (BPD SUMATERA BARAT)", name_singkat: "BANK NAGARI" },
+  PDWUIDJ1: { name: "BANK PEMBANGUNAN DAERAH SULUTGO", name_singkat: "BPD SULUTGO" },
+  SCBLIDJX: { name: "STANDARD CHARTERED BANK", name_singkat: "STANDCHARD" },
+  SDOBIDJ1: { name: "BANK KB BUKOPIN SYARIAH", name_singkat: "KB BANK SYARIAH" },
+  SSPIIDJA: { name: "BANK SEABANK INDONESIA", name_singkat: "SEABANK" },
+  SWAGIDJ1: { name: "BANK SYARIAH NASIONAL", name_singkat: "BSN" },
+  SYDKIDJ1: { name: "BANK DKI UNIT USAHA SYARIAH", name_singkat: "BANK JAKARTA UUS" }
 };
 
 // Main Parsing Function
@@ -47,7 +69,7 @@ function parseBanks() {
     if (/^\d+/.test(trimmed)) {
       const match = trimmed.match(bankRegex);
       if (match) {
-        const no = parseInt(match[1]);
+        const no = parseInt(match[1], 10);
         const bic = match[2];
         const middleText = match[3].trim();
         const code = match[4];
@@ -56,9 +78,9 @@ function parseBanks() {
         let fullName = middleText;
         let shortName = middleText;
 
-        if (overrides[no]) {
-          fullName = overrides[no].name;
-          shortName = overrides[no].name_singkat;
+        if (overrides[bic]) {
+          fullName = overrides[bic].name;
+          shortName = overrides[bic].name_singkat;
         } else {
           const words = middleText.split(/\s+/);
           let shortNameIndex = -1;
@@ -101,7 +123,8 @@ function parseBanks() {
           name: fullName,
           name_singkat: shortName,
           code,
-          kode_kantor: officeCode
+          kode_kantor: officeCode,
+          logo: `${BASE_URL}/logos/${bic}.png`
         });
       }
     }
@@ -117,6 +140,14 @@ function ensureDir(dir) {
   }
 }
 
+// Remove stale files in a directory before regenerating
+function cleanDir(dir) {
+  if (fs.existsSync(dir)) {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(dir, { recursive: true });
+}
+
 // Copy public assets to dist
 function copyPublicAssets() {
   console.log('Copying public assets to dist...');
@@ -124,8 +155,8 @@ function copyPublicAssets() {
     console.log('Public folder does not exist yet. Skipping asset copying.');
     return;
   }
-  
-  ensureDir(distDir);
+
+  cleanDir(distDir);
   copyDirRecursive(publicDir, distDir);
 }
 
@@ -152,18 +183,17 @@ function main() {
   const banks = parseBanks();
   console.log(`Successfully parsed ${banks.length} banks.`);
 
-  // Create dirs
-  ensureDir(distDir);
+  // Clean and recreate API output directories so deprecated BICs/codes don't linger
   ensureDir(apiDir);
-  ensureDir(codeDir);
-  ensureDir(bicDir);
+  cleanDir(codeDir);
+  cleanDir(bicDir);
 
   // Write all banks
   const allBanksPath = path.join(apiDir, 'banks.json');
   fs.writeFileSync(allBanksPath, JSON.stringify(banks, null, 2), 'utf-8');
   console.log(`Wrote all banks list to ${allBanksPath}`);
 
-  // Write individual bank by code
+  // Write individual bank by code and BIC
   banks.forEach((bank) => {
     const singleCodePath = path.join(codeDir, `${bank.code}.json`);
     fs.writeFileSync(singleCodePath, JSON.stringify(bank, null, 2), 'utf-8');
@@ -173,7 +203,7 @@ function main() {
   });
   console.log(`Wrote ${banks.length} individual bank code and BIC files.`);
 
-  // Copy frontend
+  // Copy frontend + logos + API to dist
   copyPublicAssets();
   console.log('Build completed successfully!');
 }

@@ -1,8 +1,9 @@
 {
   "no": 33,
   "sandi_bic": "JSABIDJ1",
-  "name": "BANK JASA JAKARTA",
-  "name_singkat": "BANK JASA JAKARTA",
+  "name": "BANK SAQU INDONESIA",
+  "name_singkat": "BANK SAQU",
   "code": "472",
-  "kode_kantor": "0014"
+  "kode_kantor": "0014",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/JSABIDJ1.png"
 }

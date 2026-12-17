@@ -1,8 +1,9 @@
 {
   "no": 5,
   "sandi_bic": "IBKOIDJA",
-  "name": "BANK IBK INDONESIA",
+  "name": "BANK IBK INDONESIA Tbk",
   "name_singkat": "BANK IBK",
   "code": "945",
-  "kode_kantor": "0305"
+  "kode_kantor": "0305",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/IBKOIDJA.png"
 }

@@ -2,7 +2,8 @@
   "no": 77,
   "sandi_bic": "SDOBIDJ1",
   "name": "BANK KB BUKOPIN SYARIAH",
-  "name_singkat": "BANK KB BUKOPIN SYARIAH",
+  "name_singkat": "KB BANK SYARIAH",
   "code": "521",
-  "kode_kantor": "0031"
+  "kode_kantor": "0031",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SDOBIDJ1.png"
 }

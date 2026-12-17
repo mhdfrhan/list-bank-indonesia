@@ -2,7 +2,8 @@
   "no": 40,
   "sandi_bic": "SSPIIDJA",
   "name": "BANK SEABANK INDONESIA",
-  "name_singkat": "BANK SEABANK",
+  "name_singkat": "SEABANK",
   "code": "535",
-  "kode_kantor": "0014"
+  "kode_kantor": "0014",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SSPIIDJA.png"
 }

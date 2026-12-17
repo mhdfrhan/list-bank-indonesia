@@ -1,8 +1,9 @@
 {
   "no": 68,
-  "sandi_bic": "ROYBIDJ1",
+  "sandi_bic": "BBLUIDJA",
   "name": "BANK DIGITAL BCA",
-  "name_singkat": "BANK DIGITAL BCA",
+  "name_singkat": "BCA DIGITAL",
   "code": "501",
-  "kode_kantor": "0011"
+  "kode_kantor": "0011",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BBLUIDJA.png"
 }

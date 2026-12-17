@@ -1,8 +1,9 @@
 {
-  "no": 121,
+  "no": 120,
   "sandi_bic": "NETBIDJA",
-  "name": "BANK ALADIN SYARIAH",
+  "name": "BANK ALADIN SYARIAH, TBK.",
   "name_singkat": "BANK ALADIN SYARIAH",
   "code": "947",
-  "kode_kantor": "0302"
+  "kode_kantor": "0302",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/NETBIDJA.png"
 }

@@ -4,5 +4,6 @@
   "name": "BANK BUMI ARTA",
   "name_singkat": "BBA",
   "code": "076",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BBAIIDJA.png"
 }

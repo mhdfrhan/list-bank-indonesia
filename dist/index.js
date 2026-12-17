@@ -182,9 +182,14 @@ function renderBankGrid() {
             </button>
           </div>
         </div>
-        <div class="bank-info">
-          <h3 class="bank-short-name">${escapeHTML(bank.name_singkat)}</h3>
-          <p class="bank-full-name">${escapeHTML(bank.name)}</p>
+        <div class="bank-identity">
+          <div class="bank-logo-box">
+            <img src="./logos/${encodeURIComponent(bank.sandi_bic)}.png" alt="Logo ${escapeHTML(bank.name_singkat)}" class="bank-logo" loading="lazy" decoding="async">
+          </div>
+          <div class="bank-info">
+            <h3 class="bank-short-name">${escapeHTML(bank.name_singkat)}</h3>
+            <p class="bank-full-name">${escapeHTML(bank.name)}</p>
+          </div>
         </div>
         <div class="card-bottom">
           <div class="bank-bic-code">BIC: <span>${escapeHTML(bank.sandi_bic)}</span></div>

@@ -1,8 +1,9 @@
 {
   "no": 103,
   "sandi_bic": "PDWUIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH SULUT",
-  "name_singkat": "BPD SULUT",
+  "name": "BANK PEMBANGUNAN DAERAH SULUTGO",
+  "name_singkat": "BPD SULUTGO",
   "code": "127",
-  "kode_kantor": "0017"
+  "kode_kantor": "0017",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDWUIDJ1.png"
 }

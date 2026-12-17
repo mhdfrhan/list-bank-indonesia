@@ -1,8 +1,9 @@
 {
-  "no": 122,
+  "no": 121,
   "sandi_bic": "BUMIIDJA",
   "name": "BANK MNC INTERNASIONAL, TBK",
   "name_singkat": "MNC BANK",
   "code": "485",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BUMIIDJA.png"
 }

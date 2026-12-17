@@ -1,8 +1,9 @@
 {
-  "no": 117,
+  "no": 116,
   "sandi_bic": "CTCBIDJA",
   "name": "BANK CTBC INDONESIA",
   "name_singkat": "CTBC INDONESIA",
   "code": "949",
-  "kode_kantor": "0307"
+  "kode_kantor": "0307",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/CTCBIDJA.png"
 }

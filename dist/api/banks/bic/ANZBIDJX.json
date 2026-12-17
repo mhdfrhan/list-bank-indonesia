@@ -4,5 +4,6 @@
   "name": "BANK ANZ INDONESIA",
   "name_singkat": "ANZ INDONESIA",
   "code": "061",
-  "kode_kantor": "0306"
+  "kode_kantor": "0306",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ANZBIDJX.png"
 }

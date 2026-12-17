@@ -4,5 +4,6 @@
   "name": "BANK SINARMAS",
   "name_singkat": "BANK SINARMAS",
   "code": "153",
-  "kode_kantor": "0016"
+  "kode_kantor": "0016",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SBJKIDJA.png"
 }

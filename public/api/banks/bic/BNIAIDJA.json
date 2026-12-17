@@ -4,5 +4,6 @@
   "name": "BANK CIMB NIAGA TBK",
   "name_singkat": "BANK CIMB",
   "code": "022",
-  "kode_kantor": "0026"
+  "kode_kantor": "0026",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BNIAIDJA.png"
 }

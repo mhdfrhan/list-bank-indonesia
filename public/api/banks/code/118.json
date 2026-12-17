@@ -1,8 +1,9 @@
 {
   "no": 104,
   "sandi_bic": "PDSBIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH SUMATERA BARAT",
+  "name": "BANK NAGARI (BPD SUMATERA BARAT)",
   "name_singkat": "BANK NAGARI",
   "code": "118",
-  "kode_kantor": "0013"
+  "kode_kantor": "0013",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDSBIDJ1.png"
 }

@@ -1,8 +1,9 @@
 {
-  "no": 120,
+  "no": 119,
   "sandi_bic": "CHASIDJX",
   "name": "KC JPMORGAN CHASE BANK, N.A",
   "name_singkat": "JPMORGAN BANK",
   "code": "032",
-  "kode_kantor": "0308"
+  "kode_kantor": "0308",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/CHASIDJX.png"
 }

@@ -4,5 +4,6 @@
   "name": "BANK TABUNGAN NEGARA (PERSERO)",
   "name_singkat": "BTN",
   "code": "200",
-  "kode_kantor": "0150"
+  "kode_kantor": "0150",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BTANIDJA.png"
 }

@@ -1,8 +1,9 @@
 {
-  "no": 115,
+  "no": 114,
   "sandi_bic": "MCORIDJA",
   "name": "BANK CHINA CONSTRUCTION BANK INDONESIA, TBK",
   "name_singkat": "CHINA CONSTRUCTION B",
   "code": "036",
-  "kode_kantor": "0300"
+  "kode_kantor": "0300",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/MCORIDJA.png"
 }

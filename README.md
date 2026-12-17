@@ -1,6 +1,6 @@
 # BankID.API - API Daftar Bank Indonesia Terlengkap & Gratis
 
-API publik gratis berisi kode bank transfer, nama resmi, nama singkat, sandi BIC (SWIFT), dan kode kantor untuk **125 bank di Indonesia** (data terupdate per 12 Juli 2026 dari Bank Indonesia).
+API publik gratis berisi kode bank transfer, nama resmi, nama singkat, sandi BIC (SWIFT), kode kantor, dan logo bank untuk **124 bank di Indonesia** (mengacu pada Tabel Sandi Bank per 31 Maret 2026 serta penyesuaian nama/aksi korporasi OJK hingga Juli 2026).
 
 API ini didesain agar **100% statis**, dihost secara gratis melalui Vercel CDN, sehingga memiliki latensi ultra-cepat (~0ms), mendukung CORS secara bawaan (CORS-enabled), dan tanpa batasan rate limit (unlimited rate limits).
 
@@ -12,13 +12,14 @@ API ini didesain agar **100% statis**, dihost secara gratis melalui Vercel CDN, 
 - **Performa CDN**: Hosted statically on Vercel CDN untuk respon instan tanpa database cold start.
 - **Dua Endpoint List**: Mendukung `/api/banks.json` dan `/api/bank.json`.
 - **Lookup Individual**: Mendukung lookup per kode bank (`/api/banks/code/{code}.json`) dan per sandi BIC (`/api/banks/bic/{bic}.json`).
+- **Logo Bank Terstandar**: Setiap bank dilengkapi aset logo PNG transparan berukuran seragam `128×128 px` yang sudah dioptimasi (`/logos/{sandi_bic}.png`).
 
 ---
 
 ## 🚀 Daftar Endpoint API
 
 ### 1. Dapatkan Semua Daftar Bank
-Mengembalikan list lengkap 125 bank beserta seluruh strukturnya.
+Mengembalikan list lengkap 124 bank beserta seluruh strukturnya.
 - **URL**: `https://list-bank-indonesia.vercel.app/api/banks.json` (atau `https://list-bank-indonesia.vercel.app/api/bank.json`)
 - **Method**: `GET`
 - **Response**: `Array of Bank Objects`
@@ -33,6 +34,11 @@ Mengembalikan list lengkap 125 bank beserta seluruh strukturnya.
 - **Method**: `GET`
 - **Contoh**: [https://list-bank-indonesia.vercel.app/api/banks/bic/CENAIDJA.json](https://list-bank-indonesia.vercel.app/api/banks/bic/CENAIDJA.json) (BCA)
 
+### 4. Dapatkan Logo Bank (PNG 128×128)
+- **URL**: `https://list-bank-indonesia.vercel.app/logos/{sandi_bic}.png`
+- **Method**: `GET`
+- **Contoh**: [https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png](https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png) (BCA)
+
 ---
 
 ## 📝 Skema Data JSON
@@ -46,7 +52,8 @@ Setiap objek bank memiliki struktur sebagai berikut (nama bank sudah bersih tanp
   "name": "BANK CENTRAL ASIA Tbk.",
   "name_singkat": "BCA",
   "code": "014",
-  "kode_kantor": "0397"
+  "kode_kantor": "0397",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
 }
 ```
 
@@ -57,6 +64,7 @@ Setiap objek bank memiliki struktur sebagai berikut (nama bank sudah bersih tanp
 - `name_singkat`: Nama populer/singkat dari bank.
 - `code`: 3-digit kode transfer bank (misal `014` untuk BCA, `008` untuk Mandiri).
 - `kode_kantor`: 4-digit kode kantor pusat bank.
+- `logo`: URL gambar logo bank terkompresi (`128×128 px` PNG transparan).
 
 ---
 
@@ -99,7 +107,8 @@ if response.status_code == 200:
 
 ---
 
-## ⚖️ Lisensi
+## ⚖️ Lisensi & Atribusi
 
-Proyek ini menggunakan lisensi **MIT**. Bebas digunakan untuk kebutuhan komersil maupun non-komersil secara gratis.
-Data mentah bersumber dari Sandi Bank Bank Indonesia.
+- Kode sumber, skrip generator, dan halaman web pada proyek ini menggunakan lisensi **MIT**.
+- Data sandi bank bersumber dari **Tabel Sandi Bank (Bank Indonesia / direktori kliring)** serta pembaruan persetujuan nama oleh **OJK**.
+- Seluruh merek dagang dan logo bank merupakan hak milik masing-masing pemegang merek bank terkait. Sebagian aset logo vektor berasal dari koleksi [`hafidznoor/idn-finlogos`](https://github.com/hafidznoor/idn-finlogos) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), Wikimedia Commons, serta situs resmi masing-masing bank. Penggunaan logo untuk kebutuhan komersial tunduk pada izin pemegang merek masing-masing bank.

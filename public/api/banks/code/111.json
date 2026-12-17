@@ -2,7 +2,8 @@
   "no": 23,
   "sandi_bic": "SYDKIDJ1",
   "name": "BANK DKI UNIT USAHA SYARIAH",
-  "name_singkat": "BANK DKI UUS",
+  "name_singkat": "BANK JAKARTA UUS",
   "code": "111",
-  "kode_kantor": "9916"
+  "kode_kantor": "9916",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SYDKIDJ1.png"
 }

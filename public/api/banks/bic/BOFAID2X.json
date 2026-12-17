@@ -4,5 +4,6 @@
   "name": "BANK OF AMERICA NA",
   "name_singkat": "BOA",
   "code": "033",
-  "kode_kantor": "0301"
+  "kode_kantor": "0301",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BOFAID2X.png"
 }

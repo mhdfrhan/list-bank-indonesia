@@ -5,7 +5,8 @@
     "name": "BANK RAYA INDONESIA, TBK",
     "name_singkat": "BANK RAYA",
     "code": "494",
-    "kode_kantor": "0014"
+    "kode_kantor": "0014",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/AGTBIDJA.png"
   },
   {
     "no": 2,
@@ -13,7 +14,8 @@
     "name": "BANK ANZ INDONESIA",
     "name_singkat": "ANZ INDONESIA",
     "code": "061",
-    "kode_kantor": "0306"
+    "kode_kantor": "0306",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ANZBIDJX.png"
   },
   {
     "no": 3,
@@ -21,7 +23,8 @@
     "name": "BANK ARTHA GRAHA INTERNASIONAL, TBK",
     "name_singkat": "BAG INTERNASIONAL",
     "code": "037",
-    "kode_kantor": "0028"
+    "kode_kantor": "0028",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ARTGIDJA.png"
   },
   {
     "no": 4,
@@ -29,15 +32,17 @@
     "name": "BANK ACEH SYARIAH",
     "name_singkat": "BANK ACEH",
     "code": "116",
-    "kode_kantor": "9900"
+    "kode_kantor": "9900",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYACIDJ1.png"
   },
   {
     "no": 5,
     "sandi_bic": "IBKOIDJA",
-    "name": "BANK IBK INDONESIA",
+    "name": "BANK IBK INDONESIA Tbk",
     "name_singkat": "BANK IBK",
     "code": "945",
-    "kode_kantor": "0305"
+    "kode_kantor": "0305",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/IBKOIDJA.png"
   },
   {
     "no": 6,
@@ -45,7 +50,8 @@
     "name": "BANK AMAR INDONESIA",
     "name_singkat": "BANK AMAR",
     "code": "531",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/LOMAIDJ1.png"
   },
   {
     "no": 7,
@@ -53,7 +59,8 @@
     "name": "BANK JAGO Tbk",
     "name_singkat": "BANK JAGO",
     "code": "542",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/JAGBIDJA.png"
   },
   {
     "no": 8,
@@ -61,15 +68,17 @@
     "name": "BANK JAGO TBK UNIT USAHA SYARIAH",
     "name_singkat": "BANK JAGO UUS",
     "code": "542",
-    "kode_kantor": "9903"
+    "kode_kantor": "9903",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYATIDJ1.png"
   },
   {
     "no": 9,
-    "sandi_bic": "SYCAIDJ1",
+    "sandi_bic": "BSYAIDJA",
     "name": "BANK BCA SYARIAH",
     "name_singkat": "BANK BCA SYARIAH",
     "code": "536",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BSYAIDJA.png"
   },
   {
     "no": 10,
@@ -77,15 +86,17 @@
     "name": "BPD BENGKULU",
     "name_singkat": "BANK BENGKULU",
     "code": "133",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDBKIDJ1.png"
   },
   {
     "no": 11,
     "sandi_bic": "BUSTIDJ1",
-    "name": "KROM BANK INDONESIA",
+    "name": "KROM BANK INDONESIA Tbk",
     "name_singkat": "KROM BANK",
     "code": "459",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BUSTIDJ1.png"
   },
   {
     "no": 12,
@@ -93,7 +104,8 @@
     "name": "BANK NEGARA INDONESIA (PERSERO)",
     "name_singkat": "BANK BNI",
     "code": "009",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BNINIDJA.png"
   },
   {
     "no": 13,
@@ -101,7 +113,8 @@
     "name": "BANK PEMBANGUNAN DAERAH DIY",
     "name_singkat": "BANK BPD DIY",
     "code": "112",
-    "kode_kantor": "0015"
+    "kode_kantor": "0015",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDYKIDJ1.png"
   },
   {
     "no": 14,
@@ -109,15 +122,17 @@
     "name": "BANK PEMBANGUNAN DAERAH DIY UNIT USAHA SYARIAH",
     "name_singkat": "BANK BPD DIY UUS",
     "code": "112",
-    "kode_kantor": "9922"
+    "kode_kantor": "9922",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYYKIDJ1.png"
   },
   {
     "no": 15,
     "sandi_bic": "PUBAIDJ1",
-    "name": "BANK BTPN SYARIAH",
+    "name": "BANK BTPN SYARIAH, Tbk",
     "name_singkat": "BANK BTPN SYARIAH",
     "code": "547",
-    "kode_kantor": "0046"
+    "kode_kantor": "0046",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PUBAIDJ1.png"
   },
   {
     "no": 16,
@@ -125,7 +140,8 @@
     "name": "BANK CAPITAL INDONESIA",
     "name_singkat": "BANK CAPITAL",
     "code": "054",
-    "kode_kantor": "0308"
+    "kode_kantor": "0308",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BCIAIDJA.png"
   },
   {
     "no": 17,
@@ -133,7 +149,8 @@
     "name": "BANK CIMB NIAGA TBK",
     "name_singkat": "BANK CIMB",
     "code": "022",
-    "kode_kantor": "0026"
+    "kode_kantor": "0026",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BNIAIDJA.png"
   },
   {
     "no": 18,
@@ -141,7 +158,8 @@
     "name": "BANK CIMB NIAGA TBK - UNIT USAHA SYARIAH",
     "name_singkat": "BANK CIMB NIAGA UUS",
     "code": "022",
-    "kode_kantor": "9920"
+    "kode_kantor": "9920",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYNAIDJ1.png"
   },
   {
     "no": 19,
@@ -149,7 +167,8 @@
     "name": "BANK DANAMON INDONESIA Tbk.",
     "name_singkat": "BANK DANAMON",
     "code": "011",
-    "kode_kantor": "0042"
+    "kode_kantor": "0042",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BDINIDJA.png"
   },
   {
     "no": 20,
@@ -157,31 +176,35 @@
     "name": "BANK DANAMON INDONESIA UNIT USAHA SYARIAH",
     "name_singkat": "BANK DANAMON UUS",
     "code": "011",
-    "kode_kantor": "9920"
+    "kode_kantor": "9920",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYBDIDJ1.png"
   },
   {
     "no": 21,
     "sandi_bic": "LMANIDJ1",
-    "name": "BANK OKE INDONESIA",
+    "name": "BANK OKE INDONESIA, Tbk",
     "name_singkat": "BANK OKE",
     "code": "526",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/LMANIDJ1.png"
   },
   {
     "no": 22,
     "sandi_bic": "BDKIIDJ1",
-    "name": "BANK DKI",
-    "name_singkat": "BANK DKI",
+    "name": "BANK DKI (BANK JAKARTA)",
+    "name_singkat": "BANK JAKARTA",
     "code": "111",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BDKIIDJ1.png"
   },
   {
     "no": 23,
     "sandi_bic": "SYDKIDJ1",
     "name": "BANK DKI UNIT USAHA SYARIAH",
-    "name_singkat": "BANK DKI UUS",
+    "name_singkat": "BANK JAKARTA UUS",
     "code": "111",
-    "kode_kantor": "9916"
+    "kode_kantor": "9916",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYDKIDJ1.png"
   },
   {
     "no": 24,
@@ -189,7 +212,8 @@
     "name": "SUPER BANK INDONESIA",
     "name_singkat": "SUPER BANK",
     "code": "562",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/FAMAIDJ1.png"
   },
   {
     "no": 25,
@@ -197,15 +221,17 @@
     "name": "BANK GANESHA",
     "name_singkat": "BANK GANESHA",
     "code": "161",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/GNESIDJA.png"
   },
   {
     "no": 26,
-    "sandi_bic": "HRDAIDJ1",
-    "name": "ALLO BANK INDONESIA",
-    "name_singkat": "BANK ALLO",
+    "sandi_bic": "ALOBIDJA",
+    "name": "ALLO BANK INDONESIA TBK",
+    "name_singkat": "ALLO BANK INDONESIA",
     "code": "567",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ALOBIDJA.png"
   },
   {
     "no": 27,
@@ -213,7 +239,8 @@
     "name": "BANK HSBC INDONESIA",
     "name_singkat": "BANK HSBC INDONESIA",
     "code": "087",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/HSBCIDJA.png"
   },
   {
     "no": 28,
@@ -221,15 +248,17 @@
     "name": "BANK ICBC INDONESIA",
     "name_singkat": "BANK ICBC",
     "code": "164",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ICBKIDJA.png"
   },
   {
     "no": 29,
     "sandi_bic": "IAPTIDJA",
-    "name": "BANK INA PERDANA",
+    "name": "BANK INA PERDANA, Tbk",
     "name_singkat": "BANK INA",
     "code": "513",
-    "kode_kantor": "0014"
+    "kode_kantor": "0014",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/IAPTIDJA.png"
   },
   {
     "no": 30,
@@ -237,15 +266,17 @@
     "name": "BANK INDEX SELINDO",
     "name_singkat": "BANK INDEX",
     "code": "555",
-    "kode_kantor": "0018"
+    "kode_kantor": "0018",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BIDXIDJA.png"
   },
   {
     "no": 31,
     "sandi_bic": "PDJBIDJA",
     "name": "BANK PEMBANGUNAN DAERAH JABAR DAN BANTEN",
-    "name_singkat": "BANK JABAR",
+    "name_singkat": "BANK BJB",
     "code": "110",
-    "kode_kantor": "0323"
+    "kode_kantor": "0323",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDJBIDJA.png"
   },
   {
     "no": 32,
@@ -253,15 +284,17 @@
     "name": "BANK JABAR BANTEN SYARIAH",
     "name_singkat": "BANK JABAR SYARIAH",
     "code": "425",
-    "kode_kantor": "0018"
+    "kode_kantor": "0018",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYJBIDJ1.png"
   },
   {
     "no": 33,
     "sandi_bic": "JSABIDJ1",
-    "name": "BANK JASA JAKARTA",
-    "name_singkat": "BANK JASA JAKARTA",
+    "name": "BANK SAQU INDONESIA",
+    "name_singkat": "BANK SAQU",
     "code": "472",
-    "kode_kantor": "0014"
+    "kode_kantor": "0014",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/JSABIDJ1.png"
   },
   {
     "no": 34,
@@ -269,7 +302,8 @@
     "name": "BANK PEMBANGUNAN DAERAH JAWA TENGAH",
     "name_singkat": "BANK JATENG",
     "code": "113",
-    "kode_kantor": "0348"
+    "kode_kantor": "0348",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDJGIDJ1.png"
   },
   {
     "no": 35,
@@ -277,7 +311,8 @@
     "name": "BANK PEMBANGUNAN DAERAH JATENG UNIT USAHA SYAR",
     "name_singkat": "BANK JATENG UUS",
     "code": "113",
-    "kode_kantor": "9938"
+    "kode_kantor": "9938",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYJGIDJ1.png"
   },
   {
     "no": 36,
@@ -285,7 +320,8 @@
     "name": "BANK PEMBANGUNAN DAERAH JATIM",
     "name_singkat": "BANK JATIM",
     "code": "114",
-    "kode_kantor": "0383"
+    "kode_kantor": "0383",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDJTIDJ1.png"
   },
   {
     "no": 37,
@@ -293,7 +329,8 @@
     "name": "BANK PEMBANGUNAN DAERAH JATIM - UNIT USAHA SYAR",
     "name_singkat": "BANK JATIM - UUS",
     "code": "114",
-    "kode_kantor": "9928"
+    "kode_kantor": "9928",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYJTIDJ1.png"
   },
   {
     "no": 38,
@@ -301,7 +338,8 @@
     "name": "BANK JTRUST INDONESIA, TBK",
     "name_singkat": "BANK JTRUST",
     "code": "095",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/CICTIDJA.png"
   },
   {
     "no": 39,
@@ -309,15 +347,17 @@
     "name": "BANK KEB HANA INDONESIA",
     "name_singkat": "BANK KEB HANA",
     "code": "484",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/HNBNIDJA.png"
   },
   {
     "no": 40,
     "sandi_bic": "SSPIIDJA",
     "name": "BANK SEABANK INDONESIA",
-    "name_singkat": "BANK SEABANK",
+    "name_singkat": "SEABANK",
     "code": "535",
-    "kode_kantor": "0014"
+    "kode_kantor": "0014",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SSPIIDJA.png"
   },
   {
     "no": 41,
@@ -325,15 +365,17 @@
     "name": "BANK PEMBANGUNAN DAERAH LAMPUNG",
     "name_singkat": "BANK LAMPUNG",
     "code": "121",
-    "kode_kantor": "0051"
+    "kode_kantor": "0051",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDLPIDJ1.png"
   },
   {
     "no": 42,
     "sandi_bic": "PDMLIDJ1",
-    "name": "BANK PEMBANGUNAN DAERAH MALUKU",
-    "name_singkat": "BANK MALUKU",
+    "name": "BANK PEMBANGUNAN DAERAH MALUKU DAN MALUKU UTARA",
+    "name_singkat": "BANK MALUKU MALUT",
     "code": "131",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDMLIDJ1.png"
   },
   {
     "no": 43,
@@ -341,7 +383,8 @@
     "name": "BANK MANDIRI (PERSERO) TBK",
     "name_singkat": "BANK MANDIRI",
     "code": "008",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BMRIIDJA.png"
   },
   {
     "no": 44,
@@ -349,23 +392,26 @@
     "name": "BANK MANDIRI TASPEN",
     "name_singkat": "BANK MANDIRI TASPEN",
     "code": "564",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SIHBIDJ1.png"
   },
   {
     "no": 45,
     "sandi_bic": "BMSEIDJA",
-    "name": "BANK MULTI ARTA SENTOSA",
+    "name": "BANK MULTIARTA SENTOSA Tbk",
     "name_singkat": "BANK MAS",
     "code": "548",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BMSEIDJA.png"
   },
   {
     "no": 46,
     "sandi_bic": "MASDIDJ1",
-    "name": "BANK MASPION",
-    "name_singkat": "BANK MASPION",
+    "name": "BANK KASIKORN INDONESIA Tbk",
+    "name_singkat": "KBANK INDONESIA",
     "code": "157",
-    "kode_kantor": "0018"
+    "kode_kantor": "0018",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MASDIDJ1.png"
   },
   {
     "no": 47,
@@ -373,7 +419,8 @@
     "name": "BANK MAYAPADA Tbk.",
     "name_singkat": "BANK MAYAPADA",
     "code": "097",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MAYAIDJA.png"
   },
   {
     "no": 48,
@@ -381,7 +428,8 @@
     "name": "BANK MAYBANK INDONESIA Tbk.",
     "name_singkat": "BANK MAYBANK",
     "code": "016",
-    "kode_kantor": "0131"
+    "kode_kantor": "0131",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/IBBKIDJA.png"
   },
   {
     "no": 49,
@@ -389,15 +437,17 @@
     "name": "BANK MAYBANK INDONESIA Tbk. UNIT USAHA SYARIAH",
     "name_singkat": "BANK MAYBANK UUS",
     "code": "016",
-    "kode_kantor": "9925"
+    "kode_kantor": "9925",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYBKIDJ1.png"
   },
   {
     "no": 50,
-    "sandi_bic": "MAYOIDJA",
+    "sandi_bic": "HBNIIDJA",
     "name": "BANK HIBANK INDONESIA",
-    "name_singkat": "BANK HIBANK",
+    "name_singkat": "HIBANK",
     "code": "553",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/HBNIIDJA.png"
   },
   {
     "no": 51,
@@ -405,7 +455,8 @@
     "name": "BANK MEGA Tbk.",
     "name_singkat": "BANK MEGA",
     "code": "426",
-    "kode_kantor": "0121"
+    "kode_kantor": "0121",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MEGAIDJA.png"
   },
   {
     "no": 52,
@@ -413,7 +464,8 @@
     "name": "BANK MEGA SYARIAH",
     "name_singkat": "BANK MEGA SYARIAH",
     "code": "506",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BUTGIDJ1.png"
   },
   {
     "no": 53,
@@ -421,7 +473,8 @@
     "name": "BANK MESTIKA DHARMA",
     "name_singkat": "BANK MESTIKA",
     "code": "151",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MEDHIDS1.png"
   },
   {
     "no": 54,
@@ -429,7 +482,8 @@
     "name": "BANK MIZUHO INDONESIA",
     "name_singkat": "BANK MIZUHO",
     "code": "048",
-    "kode_kantor": "0303"
+    "kode_kantor": "0303",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MHCCIDJA.png"
   },
   {
     "no": 55,
@@ -437,7 +491,8 @@
     "name": "BANK MUAMALAT INDONESIA",
     "name_singkat": "BANK MUAMALAT",
     "code": "147",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MUABIDJA.png"
   },
   {
     "no": 56,
@@ -445,7 +500,8 @@
     "name": "BANK NAGARI - UNIT USAHA SYARIAH",
     "name_singkat": "BANK NAGARI - UUS",
     "code": "118",
-    "kode_kantor": "9920"
+    "kode_kantor": "9920",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYSBIDJ1.png"
   },
   {
     "no": 57,
@@ -453,15 +509,17 @@
     "name": "BANK NATIONALNOBU",
     "name_singkat": "BANK NATIONALNOBU",
     "code": "503",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/LFIBIDJ1.png"
   },
   {
     "no": 58,
     "sandi_bic": "PDNBIDJ1",
-    "name": "BANK PEMBANGUNAN DAERAH NTB SYARIAH",
-    "name_singkat": "BPD NTB SYARIAH",
+    "name": "BANK PEMBANGUNAN DAERAH NUSA TENGGARA BARAT SYARIAH",
+    "name_singkat": "BANK NTB SYARIAH",
     "code": "128",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDNBIDJ1.png"
   },
   {
     "no": 59,
@@ -469,7 +527,8 @@
     "name": "BANK OCBC NISP, Tbk.",
     "name_singkat": "BANK OCBC NISP",
     "code": "028",
-    "kode_kantor": "0024"
+    "kode_kantor": "0024",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/NISPIDJA.png"
   },
   {
     "no": 60,
@@ -477,7 +536,8 @@
     "name": "BANK OCBC NISP TBK - UNIT USAHA SYARIAH",
     "name_singkat": "BANK OCBC NISP - UUS",
     "code": "028",
-    "kode_kantor": "9928"
+    "kode_kantor": "9928",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYONIDJ1.png"
   },
   {
     "no": 61,
@@ -485,7 +545,8 @@
     "name": "BANK OF INDIA INDONESIA, TBK",
     "name_singkat": "BANK OF INDIA IND",
     "code": "146",
-    "kode_kantor": "0047"
+    "kode_kantor": "0047",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SWBAIDJ1.png"
   },
   {
     "no": 62,
@@ -493,7 +554,8 @@
     "name": "BANK PANIN DUBAI SYARIAH",
     "name_singkat": "BANK PANIN DUBAI SYA",
     "code": "517",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ARFAIDJ1.png"
   },
   {
     "no": 63,
@@ -501,7 +563,8 @@
     "name": "BANK PERMATA,TBK",
     "name_singkat": "BANK PERMATA",
     "code": "013",
-    "kode_kantor": "0475"
+    "kode_kantor": "0475",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BBBAIDJA.png"
   },
   {
     "no": 64,
@@ -509,7 +572,8 @@
     "name": "BANK PERMATA,TBK UNIT USAHA SYARIAH",
     "name_singkat": "BANK PERMATA UUS",
     "code": "013",
-    "kode_kantor": "9926"
+    "kode_kantor": "9926",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYBBIDJ1.png"
   },
   {
     "no": 65,
@@ -517,7 +581,8 @@
     "name": "BANK QNB INDONESIA,TBK",
     "name_singkat": "BANK QNB",
     "code": "167",
-    "kode_kantor": "0015"
+    "kode_kantor": "0015",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/AWANIDJA.png"
   },
   {
     "no": 66,
@@ -525,23 +590,26 @@
     "name": "BANK RESONA PERDANIA",
     "name_singkat": "BANK RESONA",
     "code": "047",
-    "kode_kantor": "0300"
+    "kode_kantor": "0300",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BPIAIDJA.png"
   },
   {
     "no": 67,
     "sandi_bic": "PDRIIDJA",
     "name": "BANK PEMBANGUNAN DAERAH RIAU KEPRI SYARIAH",
-    "name_singkat": "BPD RIAU KEPRI SYARIAH",
+    "name_singkat": "BANK RIAU KEPRI SYARIAH",
     "code": "119",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDRIIDJA.png"
   },
   {
     "no": 68,
-    "sandi_bic": "ROYBIDJ1",
+    "sandi_bic": "BBLUIDJA",
     "name": "BANK DIGITAL BCA",
-    "name_singkat": "BANK DIGITAL BCA",
+    "name_singkat": "BCA DIGITAL",
     "code": "501",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BBLUIDJA.png"
   },
   {
     "no": 69,
@@ -549,7 +617,8 @@
     "name": "BANK SAHABAT SAMPOERNA",
     "name_singkat": "BANK SAMPOERNA",
     "code": "523",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SAHMIDJA.png"
   },
   {
     "no": 70,
@@ -557,7 +626,8 @@
     "name": "BANK SBI INDONESIA",
     "name_singkat": "BANK SBI",
     "code": "498",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/IDMOIDJ1.png"
   },
   {
     "no": 71,
@@ -565,7 +635,8 @@
     "name": "BANK SHINHAN INDONESIA",
     "name_singkat": "BANK SHINHAN IND",
     "code": "152",
-    "kode_kantor": "0013"
+    "kode_kantor": "0013",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MEEKIDJ1.png"
   },
   {
     "no": 72,
@@ -573,15 +644,17 @@
     "name": "BANK SINARMAS",
     "name_singkat": "BANK SINARMAS",
     "code": "153",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SBJKIDJA.png"
   },
   {
     "no": 73,
     "sandi_bic": "NANOIDJ1",
     "name": "BANK NANO SYARIAH",
-    "name_singkat": "BANK NANO SYARIAH",
+    "name_singkat": "NANO BANK",
     "code": "253",
-    "kode_kantor": "0015"
+    "kode_kantor": "0015",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/NANOIDJ1.png"
   },
   {
     "no": 74,
@@ -589,7 +662,8 @@
     "name": "BANK SULSELBAR",
     "name_singkat": "BANK SULSELBAR",
     "code": "126",
-    "kode_kantor": "0027"
+    "kode_kantor": "0027",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDWSIDJ1.png"
   },
   {
     "no": 75,
@@ -597,7 +671,8 @@
     "name": "BANK SULSELBAR UNIT USAHA SYARIAH",
     "name_singkat": "BANK SULSELBAR UUS",
     "code": "126",
-    "kode_kantor": "9947"
+    "kode_kantor": "9947",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYWSIDJ1.png"
   },
   {
     "no": 76,
@@ -605,15 +680,17 @@
     "name": "BANK PEMBANGUNAN DAERAH SUMUT",
     "name_singkat": "BANK SUMUT",
     "code": "117",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDSUIDJ1.png"
   },
   {
     "no": 77,
     "sandi_bic": "SDOBIDJ1",
     "name": "BANK KB BUKOPIN SYARIAH",
-    "name_singkat": "BANK KB BUKOPIN SYARIAH",
+    "name_singkat": "KB BANK SYARIAH",
     "code": "521",
-    "kode_kantor": "0031"
+    "kode_kantor": "0031",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SDOBIDJ1.png"
   },
   {
     "no": 78,
@@ -621,15 +698,17 @@
     "name": "BANK VICTORIA INTERNATIONAL",
     "name_singkat": "BANK VICTORIA",
     "code": "566",
-    "kode_kantor": "0018"
+    "kode_kantor": "0018",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/VICTIDJ1.png"
   },
   {
     "no": 79,
     "sandi_bic": "SWAGIDJ1",
-    "name": "BANK VICTORIA SYARIAH",
-    "name_singkat": "BANK VICTORIA SYARIAH",
+    "name": "BANK SYARIAH NASIONAL",
+    "name_singkat": "BSN",
     "code": "405",
-    "kode_kantor": "0072"
+    "kode_kantor": "0072",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SWAGIDJ1.png"
   },
   {
     "no": 80,
@@ -637,7 +716,8 @@
     "name": "BANK WOORI SAUDARA INDONESIA 1906,TBK",
     "name_singkat": "BANK WOORI SAUDARA",
     "code": "212",
-    "kode_kantor": "0027"
+    "kode_kantor": "0027",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BSDRIDJA.png"
   },
   {
     "no": 81,
@@ -645,7 +725,8 @@
     "name": "BANK NEO COMMERCE, Tbk.",
     "name_singkat": "BANK NEO COMMERCE",
     "code": "490",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/YUDBIDJ1.png"
   },
   {
     "no": 82,
@@ -653,7 +734,8 @@
     "name": "BANK BUMI ARTA",
     "name_singkat": "BBA",
     "code": "076",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BBAIIDJA.png"
   },
   {
     "no": 83,
@@ -661,7 +743,8 @@
     "name": "BANK CENTRAL ASIA Tbk.",
     "name_singkat": "BCA",
     "code": "014",
-    "kode_kantor": "0397"
+    "kode_kantor": "0397",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
   },
   {
     "no": 84,
@@ -669,7 +752,8 @@
     "name": "BANK INDONESIA",
     "name_singkat": "BI",
     "code": "001",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/INDOIDJA.png"
   },
   {
     "no": 85,
@@ -677,7 +761,8 @@
     "name": "BANK BNP PARIBAS INDONESIA",
     "name_singkat": "BNP PARIBAS",
     "code": "057",
-    "kode_kantor": "0307"
+    "kode_kantor": "0307",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BNPAIDJA.png"
   },
   {
     "no": 86,
@@ -685,7 +770,8 @@
     "name": "BANK OF AMERICA NA",
     "name_singkat": "BOA",
     "code": "033",
-    "kode_kantor": "0301"
+    "kode_kantor": "0301",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BOFAID2X.png"
   },
   {
     "no": 87,
@@ -693,7 +779,8 @@
     "name": "BANK OF CHINA (HONG KONG) LIMITED",
     "name_singkat": "BOC LIMITED",
     "code": "069",
-    "kode_kantor": "0300"
+    "kode_kantor": "0300",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BKCHIDJA.png"
   },
   {
     "no": 88,
@@ -701,15 +788,17 @@
     "name": "BANK PEMBANGUNAN DAERAH BALI",
     "name_singkat": "BPD BALI",
     "code": "129",
-    "kode_kantor": "0013"
+    "kode_kantor": "0013",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/ABALIDBS.png"
   },
   {
     "no": 89,
     "sandi_bic": "PDBBIDJ1",
     "name": "BANK PEMBANGUNAN DAERAH BANTEN",
-    "name_singkat": "BPD BANTEN",
+    "name_singkat": "BANK BANTEN",
     "code": "137",
-    "kode_kantor": "0014"
+    "kode_kantor": "0014",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDBBIDJ1.png"
   },
   {
     "no": 90,
@@ -717,7 +806,8 @@
     "name": "BANK PEMBANGUNAN DAERAH JAMBI",
     "name_singkat": "BPD JAMBI",
     "code": "115",
-    "kode_kantor": "0014"
+    "kode_kantor": "0014",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDJMIDJ1.png"
   },
   {
     "no": 91,
@@ -725,7 +815,8 @@
     "name": "BANK PEMBANGUNAN DAERAH JAMBI UUS",
     "name_singkat": "BPD JAMBI UUS",
     "code": "115",
-    "kode_kantor": "9918"
+    "kode_kantor": "9918",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYJMIDJ1.png"
   },
   {
     "no": 92,
@@ -733,7 +824,8 @@
     "name": "BANK PEMBANGUNAN DAERAH KALBAR",
     "name_singkat": "BPD KALBAR",
     "code": "123",
-    "kode_kantor": "0015"
+    "kode_kantor": "0015",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDKBIDJ1.png"
   },
   {
     "no": 93,
@@ -741,7 +833,8 @@
     "name": "BANK PEMBANGUNAN DAERAH KALBAR UUS",
     "name_singkat": "BPD KALBAR UUS",
     "code": "123",
-    "kode_kantor": "9922"
+    "kode_kantor": "9922",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYKBIDJ1.png"
   },
   {
     "no": 94,
@@ -749,7 +842,8 @@
     "name": "BANK PEMBANGUNAN DAERAH KALSEL",
     "name_singkat": "BPD KALSEL",
     "code": "122",
-    "kode_kantor": "0012"
+    "kode_kantor": "0012",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDKSIDJ1.png"
   },
   {
     "no": 95,
@@ -757,7 +851,8 @@
     "name": "BANK PEMBANGUNAN DAERAH KALSEL - UNIT USAHA SY",
     "name_singkat": "BPD KALSEL UUS",
     "code": "122",
-    "kode_kantor": "9929"
+    "kode_kantor": "9929",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYKSIDJ1.png"
   },
   {
     "no": 96,
@@ -765,15 +860,17 @@
     "name": "BPD KALIMANTAN TENGAH",
     "name_singkat": "BPD KALTENG",
     "code": "125",
-    "kode_kantor": "0011"
+    "kode_kantor": "0011",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDKGIDJ1.png"
   },
   {
     "no": 97,
     "sandi_bic": "PDKTIDJ1",
     "name": "BANK PEMBANGUNAN DAERAH KALTIM DAN KALTARA",
-    "name_singkat": "BPD KALTIMTARA",
+    "name_singkat": "BANK KALTIMTARA",
     "code": "124",
-    "kode_kantor": "0018"
+    "kode_kantor": "0018",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDKTIDJ1.png"
   },
   {
     "no": 98,
@@ -781,15 +878,17 @@
     "name": "BANK PEMBANGUNAN DAERAH KALTIM DAN KALTARA-UNIT",
     "name_singkat": "BPD KALTIMTARA UUS",
     "code": "124",
-    "kode_kantor": "9925"
+    "kode_kantor": "9925",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYKTIDJ1.png"
   },
   {
     "no": 99,
-    "sandi_bic": "PDNTIDJ1",
+    "sandi_bic": "PDNTIDJA",
     "name": "BANK PEMBANGUNAN DAERAH NTT",
     "name_singkat": "BPD NTT",
     "code": "130",
-    "kode_kantor": "0013"
+    "kode_kantor": "0013",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDNTIDJA.png"
   },
   {
     "no": 100,
@@ -797,7 +896,8 @@
     "name": "BANK PEMBANGUNAN DAERAH PAPUA",
     "name_singkat": "BPD PAPUA",
     "code": "132",
-    "kode_kantor": "0019"
+    "kode_kantor": "0019",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDIJIDJ1.png"
   },
   {
     "no": 101,
@@ -805,7 +905,8 @@
     "name": "BPD SULAWESI TENGAH",
     "name_singkat": "BPD SULTENG",
     "code": "134",
-    "kode_kantor": "0015"
+    "kode_kantor": "0015",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDWGIDJ1.png"
   },
   {
     "no": 102,
@@ -813,23 +914,26 @@
     "name": "BPD SULAWESI TENGGARA",
     "name_singkat": "BPD SULTRA",
     "code": "135",
-    "kode_kantor": "0018"
+    "kode_kantor": "0018",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDWRIDJ1.png"
   },
   {
     "no": 103,
     "sandi_bic": "PDWUIDJ1",
-    "name": "BANK PEMBANGUNAN DAERAH SULUT",
-    "name_singkat": "BPD SULUT",
+    "name": "BANK PEMBANGUNAN DAERAH SULUTGO",
+    "name_singkat": "BPD SULUTGO",
     "code": "127",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDWUIDJ1.png"
   },
   {
     "no": 104,
     "sandi_bic": "PDSBIDJ1",
-    "name": "BANK PEMBANGUNAN DAERAH SUMATERA BARAT",
+    "name": "BANK NAGARI (BPD SUMATERA BARAT)",
     "name_singkat": "BANK NAGARI",
     "code": "118",
-    "kode_kantor": "0013"
+    "kode_kantor": "0013",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PDSBIDJ1.png"
   },
   {
     "no": 105,
@@ -837,7 +941,8 @@
     "name": "BPD SUMSEL DAN BABEL",
     "name_singkat": "BPD SUMSEL BABEL",
     "code": "120",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BSSPIDSP.png"
   },
   {
     "no": 106,
@@ -845,7 +950,8 @@
     "name": "BPD SUMSEL DAN BABEL UNIT USAHA SYARIAH",
     "name_singkat": "BPD SUMSEL BABEL UUS",
     "code": "120",
-    "kode_kantor": "9923"
+    "kode_kantor": "9923",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYSSIDJ1.png"
   },
   {
     "no": 107,
@@ -853,7 +959,8 @@
     "name": "BANK PEMBANGUNAN DAERAH SUMUT UUS",
     "name_singkat": "BPD SUMUT UUS",
     "code": "117",
-    "kode_kantor": "9927"
+    "kode_kantor": "9927",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SYSUIDJ1.png"
   },
   {
     "no": 108,
@@ -861,23 +968,26 @@
     "name": "BANK RAKYAT INDONESIA (PERSERO)",
     "name_singkat": "BRI",
     "code": "002",
-    "kode_kantor": "0307"
+    "kode_kantor": "0307",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BRINIDJA.png"
   },
   {
     "no": 109,
     "sandi_bic": "BSMDIDJA",
-    "name": "BANK SYARIAH INDONESIA",
+    "name": "BANK SYARIAH INDONESIA Tbk",
     "name_singkat": "BANK BSI",
     "code": "451",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BSMDIDJA.png"
   },
   {
     "no": 110,
     "sandi_bic": "BOTKIDJX",
     "name": "MUFG BANK, LTD",
-    "name_singkat": "BTMU",
+    "name_singkat": "MUFG",
     "code": "042",
-    "kode_kantor": "0305"
+    "kode_kantor": "0305",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BOTKIDJX.png"
   },
   {
     "no": 111,
@@ -885,118 +995,124 @@
     "name": "BANK TABUNGAN NEGARA (PERSERO)",
     "name_singkat": "BTN",
     "code": "200",
-    "kode_kantor": "0150"
+    "kode_kantor": "0150",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BTANIDJA.png"
   },
   {
     "no": 112,
-    "sandi_bic": "SYBTIDJ1",
-    "name": "BANK TABUNGAN NEGARA (PERSERO) UNIT USAHA SYAR",
-    "name_singkat": "BTN UUS",
-    "code": "200",
-    "kode_kantor": "9928"
+    "sandi_bic": "SUNIIDJA",
+    "name": "BANK SMBC INDONESIA Tbk",
+    "name_singkat": "BANK SMBC",
+    "code": "213",
+    "kode_kantor": "0101",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SUNIIDJA.png"
   },
   {
     "no": 113,
-    "sandi_bic": "SUNIIDJA",
-    "name": "BANK SMBC INDONESIA",
-    "name_singkat": "BANK SMBC",
-    "code": "213",
-    "kode_kantor": "0101"
+    "sandi_bic": "BBUKIDJA",
+    "name": "BANK KB INDONESIA Tbk",
+    "name_singkat": "KB INDONESIA",
+    "code": "441",
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BBUKIDJA.png"
   },
   {
     "no": 114,
-    "sandi_bic": "BBUKIDJA",
-    "name": "BANK BUKOPIN Tbk.",
-    "name_singkat": "BUKOPIN",
-    "code": "441",
-    "kode_kantor": "0010"
-  },
-  {
-    "no": 115,
     "sandi_bic": "MCORIDJA",
     "name": "BANK CHINA CONSTRUCTION BANK INDONESIA, TBK",
     "name_singkat": "CHINA CONSTRUCTION B",
     "code": "036",
-    "kode_kantor": "0300"
+    "kode_kantor": "0300",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/MCORIDJA.png"
   },
   {
-    "no": 116,
+    "no": 115,
     "sandi_bic": "CITIIDJX",
     "name": "CITIBANK, NA",
     "name_singkat": "CITIBANK",
     "code": "031",
-    "kode_kantor": "0305"
+    "kode_kantor": "0305",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/CITIIDJX.png"
   },
   {
-    "no": 117,
+    "no": 116,
     "sandi_bic": "CTCBIDJA",
     "name": "BANK CTBC INDONESIA",
     "name_singkat": "CTBC INDONESIA",
     "code": "949",
-    "kode_kantor": "0307"
+    "kode_kantor": "0307",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/CTCBIDJA.png"
   },
   {
-    "no": 118,
+    "no": 117,
     "sandi_bic": "DBSBIDJA",
     "name": "BANK DBS INDONESIA",
     "name_singkat": "DBS",
     "code": "046",
-    "kode_kantor": "0307"
+    "kode_kantor": "0307",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/DBSBIDJA.png"
   },
   {
-    "no": 119,
+    "no": 118,
     "sandi_bic": "DEUTIDJA",
     "name": "DEUTSCHE BANK AG.",
     "name_singkat": "DEUTSCHE BANK",
     "code": "067",
-    "kode_kantor": "0304"
+    "kode_kantor": "0304",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/DEUTIDJA.png"
   },
   {
-    "no": 120,
+    "no": 119,
     "sandi_bic": "CHASIDJX",
     "name": "KC JPMORGAN CHASE BANK, N.A",
     "name_singkat": "JPMORGAN BANK",
     "code": "032",
-    "kode_kantor": "0308"
+    "kode_kantor": "0308",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/CHASIDJX.png"
+  },
+  {
+    "no": 120,
+    "sandi_bic": "NETBIDJA",
+    "name": "BANK ALADIN SYARIAH, TBK.",
+    "name_singkat": "BANK ALADIN SYARIAH",
+    "code": "947",
+    "kode_kantor": "0302",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/NETBIDJA.png"
   },
   {
     "no": 121,
-    "sandi_bic": "NETBIDJA",
-    "name": "BANK ALADIN SYARIAH",
-    "name_singkat": "BANK ALADIN SYARIAH",
-    "code": "947",
-    "kode_kantor": "0302"
-  },
-  {
-    "no": 122,
     "sandi_bic": "BUMIIDJA",
     "name": "BANK MNC INTERNASIONAL, TBK",
     "name_singkat": "MNC BANK",
     "code": "485",
-    "kode_kantor": "0010"
+    "kode_kantor": "0010",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BUMIIDJA.png"
   },
   {
-    "no": 123,
+    "no": 122,
     "sandi_bic": "PINBIDJA",
     "name": "PANIN BANK Tbk.",
     "name_singkat": "PANIN BANK",
     "code": "019",
-    "kode_kantor": "0017"
+    "kode_kantor": "0017",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/PINBIDJA.png"
   },
   {
-    "no": 124,
+    "no": 123,
     "sandi_bic": "SCBLIDJX",
     "name": "STANDARD CHARTERED BANK",
     "name_singkat": "STANDCHARD",
     "code": "050",
-    "kode_kantor": "0306"
+    "kode_kantor": "0306",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/SCBLIDJX.png"
   },
   {
-    "no": 125,
+    "no": 124,
     "sandi_bic": "BBIJIDJA",
     "name": "BANK UOB INDONESIA",
     "name_singkat": "UOB INDONESIA",
     "code": "023",
-    "kode_kantor": "0016"
+    "kode_kantor": "0016",
+    "logo": "https://list-bank-indonesia.vercel.app/logos/BBIJIDJA.png"
   }
 ]

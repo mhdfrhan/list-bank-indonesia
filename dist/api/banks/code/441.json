@@ -1,8 +1,9 @@
 {
-  "no": 114,
+  "no": 113,
   "sandi_bic": "BBUKIDJA",
-  "name": "BANK BUKOPIN Tbk.",
-  "name_singkat": "BUKOPIN",
+  "name": "BANK KB INDONESIA Tbk",
+  "name_singkat": "KB INDONESIA",
   "code": "441",
-  "kode_kantor": "0010"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BBUKIDJA.png"
 }

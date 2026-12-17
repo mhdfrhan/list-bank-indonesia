@@ -1,8 +1,9 @@
 {
-  "no": 125,
+  "no": 124,
   "sandi_bic": "BBIJIDJA",
   "name": "BANK UOB INDONESIA",
   "name_singkat": "UOB INDONESIA",
   "code": "023",
-  "kode_kantor": "0016"
+  "kode_kantor": "0016",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BBIJIDJA.png"
 }

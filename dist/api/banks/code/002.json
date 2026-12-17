@@ -4,5 +4,6 @@
   "name": "BANK RAKYAT INDONESIA (PERSERO)",
   "name_singkat": "BRI",
   "code": "002",
-  "kode_kantor": "0307"
+  "kode_kantor": "0307",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BRINIDJA.png"
 }

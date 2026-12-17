@@ -2,7 +2,8 @@
   "no": 89,
   "sandi_bic": "PDBBIDJ1",
   "name": "BANK PEMBANGUNAN DAERAH BANTEN",
-  "name_singkat": "BPD BANTEN",
+  "name_singkat": "BANK BANTEN",
   "code": "137",
-  "kode_kantor": "0014"
+  "kode_kantor": "0014",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDBBIDJ1.png"
 }

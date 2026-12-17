@@ -1,8 +1,9 @@
 {
   "no": 42,
   "sandi_bic": "PDMLIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH MALUKU",
-  "name_singkat": "BANK MALUKU",
+  "name": "BANK PEMBANGUNAN DAERAH MALUKU DAN MALUKU UTARA",
+  "name_singkat": "BANK MALUKU MALUT",
   "code": "131",
-  "kode_kantor": "0016"
+  "kode_kantor": "0016",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDMLIDJ1.png"
 }

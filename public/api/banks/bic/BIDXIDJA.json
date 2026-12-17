@@ -4,5 +4,6 @@
   "name": "BANK INDEX SELINDO",
   "name_singkat": "BANK INDEX",
   "code": "555",
-  "kode_kantor": "0018"
+  "kode_kantor": "0018",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BIDXIDJA.png"
 }

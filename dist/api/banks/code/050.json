@@ -1,8 +1,9 @@
 {
-  "no": 124,
+  "no": 123,
   "sandi_bic": "SCBLIDJX",
   "name": "STANDARD CHARTERED BANK",
   "name_singkat": "STANDCHARD",
   "code": "050",
-  "kode_kantor": "0306"
+  "kode_kantor": "0306",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SCBLIDJX.png"
 }

@@ -1,8 +1,9 @@
 {
   "no": 79,
   "sandi_bic": "SWAGIDJ1",
-  "name": "BANK VICTORIA SYARIAH",
-  "name_singkat": "BANK VICTORIA SYARIAH",
+  "name": "BANK SYARIAH NASIONAL",
+  "name_singkat": "BSN",
   "code": "405",
-  "kode_kantor": "0072"
+  "kode_kantor": "0072",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/SWAGIDJ1.png"
 }

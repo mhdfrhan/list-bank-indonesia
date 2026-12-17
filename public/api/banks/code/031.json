@@ -1,8 +1,9 @@
 {
-  "no": 116,
+  "no": 115,
   "sandi_bic": "CITIIDJX",
   "name": "CITIBANK, NA",
   "name_singkat": "CITIBANK",
   "code": "031",
-  "kode_kantor": "0305"
+  "kode_kantor": "0305",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/CITIIDJX.png"
 }

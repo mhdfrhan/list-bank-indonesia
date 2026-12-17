@@ -1,8 +1,9 @@
 {
   "no": 99,
-  "sandi_bic": "PDNTIDJ1",
+  "sandi_bic": "PDNTIDJA",
   "name": "BANK PEMBANGUNAN DAERAH NTT",
   "name_singkat": "BPD NTT",
   "code": "130",
-  "kode_kantor": "0013"
+  "kode_kantor": "0013",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDNTIDJA.png"
 }

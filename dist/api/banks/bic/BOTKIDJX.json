@@ -2,7 +2,8 @@
   "no": 110,
   "sandi_bic": "BOTKIDJX",
   "name": "MUFG BANK, LTD",
-  "name_singkat": "BTMU",
+  "name_singkat": "MUFG",
   "code": "042",
-  "kode_kantor": "0305"
+  "kode_kantor": "0305",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BOTKIDJX.png"
 }

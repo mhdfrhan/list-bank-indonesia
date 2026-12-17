@@ -1,8 +1,9 @@
 {
   "no": 26,
-  "sandi_bic": "HRDAIDJ1",
-  "name": "ALLO BANK INDONESIA",
-  "name_singkat": "BANK ALLO",
+  "sandi_bic": "ALOBIDJA",
+  "name": "ALLO BANK INDONESIA TBK",
+  "name_singkat": "ALLO BANK INDONESIA",
   "code": "567",
-  "kode_kantor": "0011"
+  "kode_kantor": "0011",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/ALOBIDJA.png"
 }

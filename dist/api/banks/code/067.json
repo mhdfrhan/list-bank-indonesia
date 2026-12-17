@@ -1,8 +1,9 @@
 {
-  "no": 119,
+  "no": 118,
   "sandi_bic": "DEUTIDJA",
   "name": "DEUTSCHE BANK AG.",
   "name_singkat": "DEUTSCHE BANK",
   "code": "067",
-  "kode_kantor": "0304"
+  "kode_kantor": "0304",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/DEUTIDJA.png"
 }

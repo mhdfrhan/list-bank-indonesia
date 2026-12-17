@@ -2,7 +2,8 @@
   "no": 31,
   "sandi_bic": "PDJBIDJA",
   "name": "BANK PEMBANGUNAN DAERAH JABAR DAN BANTEN",
-  "name_singkat": "BANK JABAR",
+  "name_singkat": "BANK BJB",
   "code": "110",
-  "kode_kantor": "0323"
+  "kode_kantor": "0323",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDJBIDJA.png"
 }
