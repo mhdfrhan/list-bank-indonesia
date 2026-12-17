@@ -3,15 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BankID API - API Daftar Bank Indonesia Terlengkap, Gratis & Cepat</title>
-  <meta name="description" content="API gratis daftar bank Indonesia beserta nama, nama singkat, sandi BIC (SWIFT), kode bank, dan kode kantor. CORS-enabled dan dihost secara statis di Vercel CDN.">
-  <meta name="keywords" content="api bank indonesia, daftar kode bank, kode bank indonesia, sandi bank bi, api gratis bank indonesia, swift bank indonesia">
-  
+  <title>BankID API - API Daftar Kode &amp; Logo Bank Indonesia Terlengkap, Gratis</title>
+  <meta name="description" content="API publik gratis daftar 124 bank di Indonesia lengkap dengan nama resmi, nama singkat, sandi BIC (SWIFT), kode bank transfer, kode kantor, dan logo PNG 128x128. CORS-enabled dan dihost statis di Vercel CDN.">
+  <meta name="keywords" content="api bank indonesia, daftar kode bank, kode bank indonesia, sandi bank bi, sandi bic swift indonesia, logo bank indonesia png, api gratis bank indonesia, bi-fast kode bank">
+  <meta name="author" content="Farhan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="canonical" href="https://list-bank-indonesia.vercel.app/">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
   <!-- SEO Meta Tags for Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BankID API - API Daftar Bank Indonesia Terlengkap, Gratis & Cepat">
-  <meta property="og:description" content="API gratis daftar bank Indonesia beserta nama, nama singkat, sandi BIC, kode bank, dan kode kantor. Hosted statically on Vercel CDN.">
+  <meta property="og:url" content="https://list-bank-indonesia.vercel.app/">
+  <meta property="og:site_name" content="BankID.API">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="BankID API - API Daftar Kode &amp; Logo Bank Indonesia Terlengkap, Gratis">
+  <meta property="og:description" content="API gratis daftar 124 bank Indonesia beserta nama, sandi BIC (SWIFT), kode bank transfer, kode kantor, dan logo PNG 128x128. Hosted statically on Vercel CDN.">
   <meta property="og:image" content="https://list-bank-indonesia.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BankID.API - API Daftar Kode dan Logo Bank Indonesia">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BankID API - API Daftar Kode &amp; Logo Bank Indonesia Terlengkap, Gratis">
+  <meta name="twitter:description" content="API gratis daftar 124 bank Indonesia beserta nama, sandi BIC (SWIFT), kode bank, kode kantor, dan logo PNG 128x128.">
+  <meta name="twitter:image" content="https://list-bank-indonesia.vercel.app/og-image.png">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebAPI",
+      "name": "BankID.API - API Daftar Bank Indonesia",
+      "description": "API publik gratis berisi daftar 124 bank di Indonesia beserta kode transfer, sandi BIC (SWIFT), kode kantor, dan logo PNG 128x128.",
+      "url": "https://list-bank-indonesia.vercel.app/",
+      "documentation": "https://list-bank-indonesia.vercel.app/#endpoints",
+      "license": "https://opensource.org/licenses/MIT",
+      "inLanguage": "id-ID",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "name": "Farhan",
+        "url": "https://hannn.my.id"
+      }
+    }
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +102,7 @@
     <div class="container hero-container">
       <div class="hero-badge">
         <span class="badge-dot"></span>
-        <span class="badge-text">Update Terkini: Juli 2026</span>
+        <span class="badge-text">Update Terkini: 17 Desember 2026</span>
       </div>
       <h1 class="hero-title">API Bank Indonesia<br><span class="gradient-text">Gratis, Cepat, & CORS-Enabled</span></h1>
       <p class="hero-subtitle">
@@ -307,7 +349,26 @@ if ($response !== false) {
           </div>
           <div class="endpoint-body">
             <p class="endpoint-details"><strong>Parameters:</strong> <code>bic</code> (String) - Sandi BIC/SWIFT bank (cth: <code>CENAIDJA</code> untuk BCA, <code>BMRIIDJA</code> untuk Mandiri)</p>
-            <p class="endpoint-details"><strong>Contoh:</strong> <a href="/logos/CENAIDJA.png" target="_blank"><code>/logos/CENAIDJA.png</code></a></p>
+            <p class="endpoint-details"><strong>Contoh URL:</strong> <a href="/logos/CENAIDJA.png" target="_blank"><code>https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png</code></a></p>
+            <p class="endpoint-details"><strong>Cara Penggunaan di HTML / Frontend:</strong> Gunakan langsung URL <code>/logos/{bic}.png</code> atau ambil dari properti <code>bank.logo</code> pada response JSON.</p>
+            <pre><code class="language-markup">&lt;!-- 1. Langsung menggunakan sandi BIC --&gt;
+&lt;img
+  src="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
+  alt="Logo BCA"
+  width="48"
+  height="48"
+/&gt;</code></pre>
+            <pre><code class="language-javascript">// 2. Dinamis dari API JSON (field bank.logo)
+fetch('https://list-bank-indonesia.vercel.app/api/banks/code/014.json')
+  .then(res => res.json())
+  .then(bank => {
+    const img = document.createElement('img');
+    img.src = bank.logo; // https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png
+    img.alt = bank.name_singkat;
+    img.width = 48;
+    img.height = 48;
+    document.body.appendChild(img);
+  });</code></pre>
           </div>
         </div>
       </div>
@@ -366,20 +427,23 @@ if ($response !== false) {
     <div class="container footer-container">
       <div class="footer-left">
         <div class="nav-brand">
-          <i data-lucide="landmark" class="logo-icon"></i>
+          <div class="logo-container">
+            <i data-lucide="landmark" class="logo-icon"></i>
+          </div>
           <span class="logo-text">BankID<span class="highlight">.API</span></span>
         </div>
-        <p class="footer-desc">API Publik daftar nama dan kode sandi transfer bank di Indonesia.</p>
+        <p class="footer-desc">API Publik daftar nama, kode sandi transfer, dan logo bank di Indonesia.</p>
       </div>
       <div class="footer-right">
-        <p>Konten bersumber dari data resmi Sandi Bank Bank Indonesia. Dibuat dengan antusiasme tinggi untuk developer Indonesia.</p>
-        <p class="copyright">&copy; 2026 BankID.API. Lisensi MIT. Proyek Open Source.</p>
+        <p>Konten bersumber dari data Sandi Bank Bank Indonesia &amp; pembaruan OJK (Update 17 Desember 2026).</p>
+        <p class="copyright">&copy; 2026 BankID.API &middot; Lisensi MIT &middot; Dibuat oleh <a href="https://hannn.my.id" target="_blank" rel="noopener noreferrer" class="author-link">Farhan</a></p>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-dart.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>

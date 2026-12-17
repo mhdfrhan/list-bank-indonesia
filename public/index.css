@@ -969,6 +969,19 @@ code {
   padding-top: 1rem;
 }
 
+.author-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(100, 116, 139, 0.35);
+  text-underline-offset: 3px;
+  transition: var(--transition-fast);
+}
+
+.author-link:hover {
+  color: var(--text-secondary);
+  text-decoration-color: var(--text-secondary);
+}
+
 /* Collapsible Directory Grid */
 .bank-grid-wrapper {
   position: relative;

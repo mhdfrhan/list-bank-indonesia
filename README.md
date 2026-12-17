@@ -39,6 +39,21 @@ Mengembalikan list lengkap 124 bank beserta seluruh strukturnya.
 - **Method**: `GET`
 - **Contoh**: [https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png](https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png) (BCA)
 
+```html
+<!-- Langsung pakai Sandi BIC -->
+<img src="https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png" alt="Logo BCA" width="48" height="48" />
+```
+
+Atau gunakan properti `logo` langsung dari response JSON:
+```javascript
+fetch('https://list-bank-indonesia.vercel.app/api/banks/code/014.json')
+  .then(res => res.json())
+  .then(bank => {
+    // bank.logo -> "https://list-bank-indonesia.vercel.app/logos/CENAIDJA.png"
+    console.log(bank.logo);
+  });
+```
+
 ---
 
 ## 📝 Skema Data JSON
