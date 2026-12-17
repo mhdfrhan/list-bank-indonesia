@@ -142,6 +142,14 @@ a {
   gap: 0.75rem;
 }
 
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  display: block;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
 .logo-container {
   background: var(--gradient-main);
   padding: 0.5rem;
