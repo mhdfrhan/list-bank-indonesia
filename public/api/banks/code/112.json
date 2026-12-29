@@ -1,9 +1,9 @@
 {
-  "no": 14,
-  "sandi_bic": "SYYKIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH DIY UNIT USAHA SYARIAH",
-  "name_singkat": "BANK BPD DIY UUS",
+  "no": 13,
+  "sandi_bic": "PDYKIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH DIY",
+  "name_singkat": "BANK BPD DIY",
   "code": "112",
-  "kode_kantor": "9922",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYYKIDJ1.png"
+  "kode_kantor": "0015",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDYKIDJ1.png"
 }

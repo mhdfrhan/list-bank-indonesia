@@ -1,9 +1,9 @@
 {
-  "no": 91,
-  "sandi_bic": "SYJMIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH JAMBI UUS",
-  "name_singkat": "BPD JAMBI UUS",
+  "no": 90,
+  "sandi_bic": "PDJMIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH JAMBI",
+  "name_singkat": "BPD JAMBI",
   "code": "115",
-  "kode_kantor": "9918",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYJMIDJ1.png"
+  "kode_kantor": "0014",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDJMIDJ1.png"
 }

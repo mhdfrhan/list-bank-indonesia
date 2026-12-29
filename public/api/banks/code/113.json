@@ -1,9 +1,9 @@
 {
-  "no": 35,
-  "sandi_bic": "SYJGIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH JATENG UNIT USAHA SYAR",
-  "name_singkat": "BANK JATENG UUS",
+  "no": 34,
+  "sandi_bic": "PDJGIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH JAWA TENGAH",
+  "name_singkat": "BANK JATENG",
   "code": "113",
-  "kode_kantor": "9938",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYJGIDJ1.png"
+  "kode_kantor": "0348",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDJGIDJ1.png"
 }

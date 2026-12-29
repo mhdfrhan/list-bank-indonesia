@@ -5,6 +5,7 @@
   "main": "scripts/parse.js",
   "scripts": {
     "build": "node scripts/parse.js",
+    "test": "node --test",
     "dev": "npx -y serve dist"
   },
   "keywords": [

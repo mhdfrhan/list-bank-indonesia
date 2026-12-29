@@ -1,9 +1,9 @@
 {
-  "no": 60,
-  "sandi_bic": "SYONIDJ1",
-  "name": "BANK OCBC NISP TBK - UNIT USAHA SYARIAH",
-  "name_singkat": "BANK OCBC NISP - UUS",
+  "no": 59,
+  "sandi_bic": "NISPIDJA",
+  "name": "BANK OCBC NISP, Tbk.",
+  "name_singkat": "BANK OCBC NISP",
   "code": "028",
-  "kode_kantor": "9928",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYONIDJ1.png"
+  "kode_kantor": "0024",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/NISPIDJA.png"
 }

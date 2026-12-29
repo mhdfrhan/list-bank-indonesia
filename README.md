@@ -28,6 +28,7 @@ Mengembalikan list lengkap 124 bank beserta seluruh strukturnya.
 - **URL**: `https://list-bank-indonesia.vercel.app/api/banks/code/{code}.json`
 - **Method**: `GET`
 - **Contoh**: [https://list-bank-indonesia.vercel.app/api/banks/code/014.json](https://list-bank-indonesia.vercel.app/api/banks/code/014.json) (BCA)
+- **Unit usaha syariah (UUS)**: UUS memakai kode yang sama dengan bank induknya. Endpoint ini mengembalikan bank induk, misalnya `022` untuk CIMB Niaga. Untuk UUS, gunakan lookup BIC, misalnya [SYNAIDJ1](https://list-bank-indonesia.vercel.app/api/banks/bic/SYNAIDJ1.json).
 
 ### 3. Dapatkan Bank Berdasarkan Sandi BIC (SWIFT)
 - **URL**: `https://list-bank-indonesia.vercel.app/api/banks/bic/{bic}.json`
@@ -130,6 +131,6 @@ if response.status_code == 200:
 
 ## ⚖️ Lisensi & Atribusi
 
-- Kode sumber, skrip generator, dan halaman web pada proyek ini menggunakan lisensi **MIT**.
+- Kode sumber, skrip generator, dan halaman web pada proyek ini menggunakan lisensi [**MIT**](LICENSE). Lisensi ini tidak mencakup logo dan merek dagang bank maupun e-wallet.
 - Data sandi bank bersumber dari **Tabel Sandi Bank (Bank Indonesia / direktori kliring)** serta pembaruan persetujuan nama oleh **OJK**.
 - Seluruh merek dagang dan logo bank merupakan hak milik masing-masing pemegang merek bank terkait. Sebagian aset logo vektor berasal dari koleksi [`hafidznoor/idn-finlogos`](https://github.com/hafidznoor/idn-finlogos) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), Wikimedia Commons, serta situs resmi masing-masing bank. Penggunaan logo untuk kebutuhan komersial tunduk pada izin pemegang merek masing-masing bank.

@@ -1,9 +1,9 @@
 {
-  "no": 37,
-  "sandi_bic": "SYJTIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH JATIM - UNIT USAHA SYAR",
-  "name_singkat": "BANK JATIM - UUS",
+  "no": 36,
+  "sandi_bic": "PDJTIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH JATIM",
+  "name_singkat": "BANK JATIM",
   "code": "114",
-  "kode_kantor": "9928",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYJTIDJ1.png"
+  "kode_kantor": "0383",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDJTIDJ1.png"
 }

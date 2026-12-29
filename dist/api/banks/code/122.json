@@ -1,9 +1,9 @@
 {
-  "no": 95,
-  "sandi_bic": "SYKSIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH KALSEL - UNIT USAHA SY",
-  "name_singkat": "BPD KALSEL UUS",
+  "no": 94,
+  "sandi_bic": "PDKSIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH KALSEL",
+  "name_singkat": "BPD KALSEL",
   "code": "122",
-  "kode_kantor": "9929",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYKSIDJ1.png"
+  "kode_kantor": "0012",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDKSIDJ1.png"
 }

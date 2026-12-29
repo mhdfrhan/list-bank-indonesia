@@ -1,9 +1,9 @@
 {
-  "no": 106,
-  "sandi_bic": "SYSSIDJ1",
-  "name": "BPD SUMSEL DAN BABEL UNIT USAHA SYARIAH",
-  "name_singkat": "BPD SUMSEL BABEL UUS",
+  "no": 105,
+  "sandi_bic": "BSSPIDSP",
+  "name": "BPD SUMSEL DAN BABEL",
+  "name_singkat": "BPD SUMSEL BABEL",
   "code": "120",
-  "kode_kantor": "9923",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYSSIDJ1.png"
+  "kode_kantor": "0016",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BSSPIDSP.png"
 }

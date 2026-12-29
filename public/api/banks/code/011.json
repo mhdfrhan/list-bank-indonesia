@@ -1,9 +1,9 @@
 {
-  "no": 20,
-  "sandi_bic": "SYBDIDJ1",
-  "name": "BANK DANAMON INDONESIA UNIT USAHA SYARIAH",
-  "name_singkat": "BANK DANAMON UUS",
+  "no": 19,
+  "sandi_bic": "BDINIDJA",
+  "name": "BANK DANAMON INDONESIA Tbk.",
+  "name_singkat": "BANK DANAMON",
   "code": "011",
-  "kode_kantor": "9920",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYBDIDJ1.png"
+  "kode_kantor": "0042",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BDINIDJA.png"
 }

@@ -1,9 +1,9 @@
 {
-  "no": 107,
-  "sandi_bic": "SYSUIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH SUMUT UUS",
-  "name_singkat": "BPD SUMUT UUS",
+  "no": 76,
+  "sandi_bic": "PDSUIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH SUMUT",
+  "name_singkat": "BANK SUMUT",
   "code": "117",
-  "kode_kantor": "9927",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYSUIDJ1.png"
+  "kode_kantor": "0010",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDSUIDJ1.png"
 }

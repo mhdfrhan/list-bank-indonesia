@@ -1,9 +1,9 @@
 {
-  "no": 64,
-  "sandi_bic": "SYBBIDJ1",
-  "name": "BANK PERMATA,TBK UNIT USAHA SYARIAH",
-  "name_singkat": "BANK PERMATA UUS",
+  "no": 63,
+  "sandi_bic": "BBBAIDJA",
+  "name": "BANK PERMATA,TBK",
+  "name_singkat": "BANK PERMATA",
   "code": "013",
-  "kode_kantor": "9926",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYBBIDJ1.png"
+  "kode_kantor": "0475",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/BBBAIDJA.png"
 }

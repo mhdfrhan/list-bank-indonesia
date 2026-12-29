@@ -1,9 +1,9 @@
 {
-  "no": 93,
-  "sandi_bic": "SYKBIDJ1",
-  "name": "BANK PEMBANGUNAN DAERAH KALBAR UUS",
-  "name_singkat": "BPD KALBAR UUS",
+  "no": 92,
+  "sandi_bic": "PDKBIDJ1",
+  "name": "BANK PEMBANGUNAN DAERAH KALBAR",
+  "name_singkat": "BPD KALBAR",
   "code": "123",
-  "kode_kantor": "9922",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYKBIDJ1.png"
+  "kode_kantor": "0015",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/PDKBIDJ1.png"
 }

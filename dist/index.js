@@ -188,6 +188,13 @@ function cleanPayload(item) {
   return rest;
 }
 
+// UUS berbagi kode dengan bank induknya, jadi harus dicari lewat BIC
+function bankEndpoint(item) {
+  return /\bUUS$/.test(item.name_singkat)
+    ? `/api/banks/bic/${encodeURIComponent(item.sandi_bic)}.json`
+    : `/api/banks/code/${encodeURIComponent(item.code)}.json`;
+}
+
 // Hero Inspector update with subtle swap transition
 function updateHeroPreview(item, animate) {
   currentPreviewItem = item;
@@ -197,7 +204,7 @@ function updateHeroPreview(item, animate) {
     : `/logos/${encodeURIComponent(item.sandi_bic)}.png`;
   const endpointPath = isEwallet
     ? `/api/ewallets/${encodeURIComponent(item.code)}.json`
-    : `/api/banks/code/${encodeURIComponent(item.code)}.json`;
+    : bankEndpoint(item);
 
   const apply = () => {
     previewLogo.src = localLogo;
@@ -760,7 +767,7 @@ function setupCopyHandlers() {
       const isEw = currentPreviewItem._kind === 'ewallet' || currentPreviewItem.type === 'e-wallet';
       const fullUrl = isEw
         ? `https://list-bank-indonesia.vercel.app/api/ewallets/${encodeURIComponent(currentPreviewItem.code)}.json`
-        : `https://list-bank-indonesia.vercel.app/api/banks/code/${encodeURIComponent(currentPreviewItem.code)}.json`;
+        : `https://list-bank-indonesia.vercel.app${bankEndpoint(currentPreviewItem)}`;
       copyText(fullUrl, 'URL endpoint disalin');
     });
   }

@@ -1,9 +1,9 @@
 {
-  "no": 8,
-  "sandi_bic": "SYATIDJ1",
-  "name": "BANK JAGO TBK UNIT USAHA SYARIAH",
-  "name_singkat": "BANK JAGO UUS",
+  "no": 7,
+  "sandi_bic": "JAGBIDJA",
+  "name": "BANK JAGO Tbk",
+  "name_singkat": "BANK JAGO",
   "code": "542",
-  "kode_kantor": "9903",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYATIDJ1.png"
+  "kode_kantor": "0012",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/JAGBIDJA.png"
 }

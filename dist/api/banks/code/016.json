@@ -1,9 +1,9 @@
 {
-  "no": 49,
-  "sandi_bic": "SYBKIDJ1",
-  "name": "BANK MAYBANK INDONESIA Tbk. UNIT USAHA SYARIAH",
-  "name_singkat": "BANK MAYBANK UUS",
+  "no": 48,
+  "sandi_bic": "IBBKIDJA",
+  "name": "BANK MAYBANK INDONESIA Tbk.",
+  "name_singkat": "BANK MAYBANK",
   "code": "016",
-  "kode_kantor": "9925",
-  "logo": "https://list-bank-indonesia.vercel.app/logos/SYBKIDJ1.png"
+  "kode_kantor": "0131",
+  "logo": "https://list-bank-indonesia.vercel.app/logos/IBBKIDJA.png"
 }

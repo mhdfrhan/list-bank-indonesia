@@ -135,6 +135,25 @@ function parseBanks() {
   return parsedBanks;
 }
 
+function isSyariahUnit(bank) {
+  return /\bUUS$/.test(bank.name_singkat);
+}
+
+// A syariah unit (UUS) shares its transfer code with the parent bank.
+// The code lookup returns the parent; the unit stays reachable by BIC.
+function pickBanksByCode(banks) {
+  const byCode = new Map();
+  banks.forEach((bank) => {
+    const current = byCode.get(bank.code);
+    if (!current || (isSyariahUnit(current) && !isSyariahUnit(bank))) {
+      byCode.set(bank.code, bank);
+    } else if (isSyariahUnit(current) === isSyariahUnit(bank)) {
+      throw new Error(`Kode ${bank.code} ambigu: ${current.sandi_bic} dan ${bank.sandi_bic}`);
+    }
+  });
+  return byCode;
+}
+
 // Helper to ensure directory exists
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) {
@@ -194,6 +213,7 @@ function parseEwallets() {
 // Main Runner
 function main() {
   const banks = parseBanks();
+  const byCode = pickBanksByCode(banks);
   const ewallets = parseEwallets();
   console.log(`Successfully parsed ${banks.length} banks and ${ewallets.length} e-wallets.`);
 
@@ -209,14 +229,15 @@ function main() {
   console.log(`Wrote all banks list to ${allBanksPath}`);
 
   // Write individual bank by code and BIC
-  banks.forEach((bank) => {
-    const singleCodePath = path.join(codeDir, `${bank.code}.json`);
+  byCode.forEach((bank, code) => {
+    const singleCodePath = path.join(codeDir, `${code}.json`);
     fs.writeFileSync(singleCodePath, JSON.stringify(bank, null, 2), 'utf-8');
-
+  });
+  banks.forEach((bank) => {
     const singleBicPath = path.join(bicDir, `${bank.sandi_bic}.json`);
     fs.writeFileSync(singleBicPath, JSON.stringify(bank, null, 2), 'utf-8');
   });
-  console.log(`Wrote ${banks.length} individual bank code and BIC files.`);
+  console.log(`Wrote ${byCode.size} bank code files and ${banks.length} BIC files.`);
 
   // Write all e-wallets & individual e-wallet files
   const allEwalletsPath = path.join(apiDir, 'ewallets.json');
@@ -232,4 +253,8 @@ function main() {
   console.log('Build completed successfully!');
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { parseBanks, pickBanksByCode };
